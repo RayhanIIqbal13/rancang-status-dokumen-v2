@@ -1,6 +1,6 @@
 # ==============================================================================
-# SIM-KEUANGAN FSTI ITK (v2) — Multi-Stage Production Dockerfile
-# 100% Free-Hosting Ready: Render.com Free, Hugging Face Spaces, Koyeb, Railway
+# SIM-KEUANGAN FSTI ITK (v2) — Rootless Multi-Stage Production Dockerfile
+# 100% Free-Hosting Ready: Hugging Face Spaces (UID 1000), Render, Koyeb, Railway
 # Supports SQLite (0-setup), PostgreSQL (Neon/Supabase), & MySQL (TiDB/Aiven)
 # ==============================================================================
 
@@ -33,7 +33,7 @@ COPY --from=vendor-builder /app/vendor ./vendor
 
 RUN npm run build
 
-# --- Stage 3: Final Runtime Image (PHP 8.3-FPM + Nginx + Supervisor) ---
+# --- Stage 3: Final Rootless Runtime Image (PHP 8.3-FPM + Nginx + Supervisor) ---
 FROM php:8.3-fpm-alpine
 
 RUN apk add --no-cache \
@@ -65,6 +65,9 @@ RUN apk add --no-cache \
         opcache \
     && rm -rf /var/cache/apk/*
 
+# Create non-root user (UID 1000 — required by Hugging Face Spaces)
+RUN adduser -D -u 1000 appuser
+
 WORKDIR /var/www/html
 
 # Copy application source
@@ -77,14 +80,14 @@ COPY --from=frontend-builder /app/public/build ./public/build
 # Remove any accidental dev artifacts
 RUN rm -f public/hot
 
-# Copy Docker runtime configs
+# Copy rootless Docker runtime configs
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-custom.ini
-COPY docker/php-fpm-env.conf /usr/local/etc/php-fpm.d/zz-env.conf
-COPY docker/nginx.conf /etc/nginx/http.d/default.conf.template
+COPY docker/php-fpm-app.conf /usr/local/etc/php-fpm-app.conf
+COPY docker/nginx.conf /etc/nginx/nginx.conf.template
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
-# Normalize line endings (Windows CRLF -> Unix LF) and set permissions
+# Normalize line endings (Windows CRLF -> Unix LF), create runtime dirs, and hand ownership to UID 1000
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh \
     && chmod +x /usr/local/bin/entrypoint.sh \
     && mkdir -p \
@@ -96,16 +99,35 @@ RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh \
         storage/framework/views \
         storage/logs \
         bootstrap/cache \
-        /run/nginx \
-        /var/log/supervisor \
-    && chown -R www-data:www-data storage bootstrap/cache database \
-    && chmod -R 775 storage bootstrap/cache database
+        database \
+    && php artisan package:discover --ansi || true \
+    && chown -R 1000:1000 /var/www/html \
+    && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
 
-# Run package discovery cleanly at build time
-RUN php artisan package:discover --ansi || true
+# Production defaults (0-setup out of the box on Hugging Face Spaces; all overridable via Env/Secrets)
+ENV APP_NAME="SIM-Keuangan FSTI ITK" \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    APP_TIMEZONE=Asia/Makassar \
+    APP_LOCALE=id \
+    FORCE_HTTPS=true \
+    LOG_CHANNEL=stderr \
+    LOG_LEVEL=warning \
+    SESSION_DRIVER=file \
+    SESSION_LIFETIME=120 \
+    SESSION_SECURE_COOKIE=true \
+    SESSION_SAME_SITE=none \
+    SESSION_PARTITIONED_COOKIE=true \
+    CACHE_STORE=file \
+    QUEUE_CONNECTION=sync \
+    FILESYSTEM_DISK=local \
+    DB_CONNECTION=sqlite \
+    DB_DATABASE=/var/www/html/database/database.sqlite \
+    AUTO_SEED_DEMO=true \
+    PORT=7860
 
-ENV PORT=8080
-EXPOSE 8080
+USER 1000
+EXPOSE 7860
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

@@ -3,12 +3,18 @@ set -e
 
 cd /var/www/html
 
-# 1. Configure dynamic Nginx port (Render=10000, HF Spaces=7860, Koyeb=8000, Default=8080)
-LISTEN_PORT="${PORT:-8080}"
-sed "s/__PORT__/${LISTEN_PORT}/g" /etc/nginx/http.d/default.conf.template > /etc/nginx/http.d/default.conf
-echo "[entrypoint] Nginx configured to listen on port ${LISTEN_PORT}"
+# 1. Configure dynamic Nginx port into writable /tmp/nginx.conf (HF Spaces=7860, Render=10000, Koyeb=8000)
+LISTEN_PORT="${PORT:-7860}"
+mkdir -p \
+    /tmp/nginx_client_body \
+    /tmp/nginx_proxy \
+    /tmp/nginx_fastcgi \
+    /tmp/nginx_uwsgi \
+    /tmp/nginx_scgi
+sed "s/__PORT__/${LISTEN_PORT}/g" /etc/nginx/nginx.conf.template > /tmp/nginx.conf
+echo "[entrypoint] Nginx configured to listen on port ${LISTEN_PORT} (uid=$(id -u))"
 
-# 2. Ensure runtime directories exist
+# 2. Ensure Laravel runtime directories exist
 mkdir -p \
     storage/app/public/proposals \
     storage/app/public/pendukung \
@@ -20,12 +26,12 @@ mkdir -p \
     bootstrap/cache \
     database
 
-# 3. Ensure .env exists (as fallback when host only sets partial env vars)
+# 3. Ensure .env exists (fallback when host only sets partial env vars)
 if [ ! -f .env ]; then
     cp .env.example .env
 fi
 
-# 4. Normalize / auto-generate APP_KEY safely (handles Render generateValue: true!)
+# 4. Normalize / auto-generate APP_KEY safely (works with zero manual secrets OR arbitrary Render/HF secret)
 if [ -n "${APP_KEY:-}" ]; then
     NORMALIZED_KEY=$(php -r '
         $k = getenv("APP_KEY") ?: "";
@@ -39,7 +45,6 @@ if [ -n "${APP_KEY:-}" ]; then
             echo $k;
             exit(0);
         }
-        // Deterministically derive a valid 32-byte AES-256-CBC Laravel key from arbitrary secret
         echo "base64:" . base64_encode(hash("sha256", $k, true));
     ')
     if [ "${NORMALIZED_KEY}" != "${APP_KEY}" ]; then
@@ -53,7 +58,7 @@ else
     fi
 fi
 
-# 5. Smart Database URL auto-detection (lets users paste Neon/Supabase/TiDB URL with zero extra config)
+# 5. Smart Database URL auto-detection (Neon PostgreSQL / Supabase / TiDB MySQL)
 EFFECTIVE_DB_URL="${DB_URL:-${DATABASE_URL:-}}"
 if [ -n "${EFFECTIVE_DB_URL}" ]; then
     export DB_URL="${EFFECTIVE_DB_URL}"
@@ -70,7 +75,7 @@ if [ -n "${EFFECTIVE_DB_URL}" ]; then
     esac
 fi
 
-# 6. If using SQLite (0-setup default), ensure sqlite file exists & is writable by www-data
+# 6. If using SQLite (0-setup default), ensure sqlite file exists
 DB_CONN="${DB_CONNECTION:-sqlite}"
 if [ "${DB_CONN}" = "sqlite" ]; then
     SQLITE_PATH="${DB_DATABASE:-/var/www/html/database/database.sqlite}"
@@ -79,11 +84,7 @@ if [ "${DB_CONN}" = "sqlite" ]; then
         echo "[entrypoint] Creating SQLite database at ${SQLITE_PATH}"
         touch "${SQLITE_PATH}"
     fi
-    chown www-data:www-data "${SQLITE_PATH}"
-    chmod 664 "${SQLITE_PATH}"
 fi
-
-chown -R www-data:www-data storage bootstrap/cache database
 
 # 7. Create public/storage symlink
 php artisan storage:link --force || true
@@ -121,8 +122,6 @@ fi
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
-
-chown -R www-data:www-data storage bootstrap/cache database
 
 echo "[entrypoint] Starting SIM-KEUANGAN FSTI ITK (v2)..."
 exec "$@"

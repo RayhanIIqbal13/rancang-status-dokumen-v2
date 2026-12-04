@@ -1,3 +1,13 @@
+---
+title: SIM-Keuangan FSTI ITK
+emoji: 📊
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 <div align="center">
 
 # 🏛️ SAK ITK — Financial Document Status Tracking System
@@ -231,6 +241,8 @@ rancang-status-dokumen/
 ## 📄 Lisensi & Kontribusi
 
 Proyek ini dikembangkan di bawah lisensi open-source **[MIT License](LICENSE)**. Kontribusi berupa bug report, saran perbaikan alur, maupun pull request sangat disambut baik.
+
+---
 
 <div align="center">
   <sub>Dikembangkan dengan dedikasi untuk efisiensi tata kelola administrasi keuangan kampus yang transparan dan akuntabel.</sub><br/>
