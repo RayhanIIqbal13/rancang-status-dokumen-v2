@@ -21,11 +21,21 @@ $app = Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->report(function (Throwable $e) {
+            if (getenv('VERCEL') || isset($_SERVER['VERCEL']) || str_starts_with(__DIR__, '/var/task')) {
+                error_log(sprintf(
+                    '[SIM_ERR] %s: %s (%s:%d)',
+                    get_class($e),
+                    $e->getMessage(),
+                    $e->getFile(),
+                    $e->getLine()
+                ));
+            }
+        });
     })->create();
 
-// On read-only serverless runtimes (Vercel), redirect Laravel storage to writable /tmp/storage
-if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
+// On read-only serverless runtimes (Vercel /var/task), redirect Laravel storage to writable /tmp/storage
+if (getenv('VERCEL') || isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || str_starts_with(__DIR__, '/var/task')) {
     $app->useStoragePath('/tmp/storage');
 }
 
