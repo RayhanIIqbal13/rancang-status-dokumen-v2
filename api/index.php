@@ -7,7 +7,9 @@
 
 $tmpDirs = [
     '/tmp/views',
-    '/tmp/storage/app/public',
+    '/tmp/storage/app/public/proposals',
+    '/tmp/storage/app/public/pendukung',
+    '/tmp/storage/app/public/bukti_pengeluaran',
     '/tmp/storage/framework/cache/data',
     '/tmp/storage/framework/sessions',
     '/tmp/storage/framework/views',

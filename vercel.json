@@ -1,22 +1,26 @@
 {
+    "$schema": "https://openapi.vercel.sh/vercel.json",
     "version": 2,
     "framework": null,
     "buildCommand": "npm run build",
+    "outputDirectory": "public",
     "functions": {
         "api/index.php": {
-            "runtime": "vercel-php@0.7.3"
+            "runtime": "vercel-php@0.7.4"
         }
     },
     "routes": [
-        { "src": "/build/(.*)", "dest": "/public/build/$1" },
-        { "src": "/images/(.*)", "dest": "/public/images/$1" },
-        { "src": "/(favicon\\.(?:ico|svg)|favicon-.*\\.png|apple-touch-icon\\.png|robots\\.txt)", "dest": "/public/$1" },
+        { "src": "/build/(.*)", "dest": "/build/$1" },
+        { "src": "/images/(.*)", "dest": "/images/$1" },
+        { "src": "/(favicon\\.(?:ico|svg)|favicon-.*\\.png|apple-touch-icon\\.png|logo-itk\\.png|robots\\.txt)", "dest": "/$1" },
         { "src": "/(.*)", "dest": "/api/index.php" }
     ],
     "env": {
         "APP_NAME": "SIM-Keuangan FSTI ITK",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
+        "APP_TIMEZONE": "Asia/Makassar",
+        "APP_LOCALE": "id",
         "FORCE_HTTPS": "true",
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
@@ -26,8 +30,12 @@
         "VIEW_COMPILED_PATH": "/tmp/views",
         "CACHE_STORE": "array",
         "LOG_CHANNEL": "stderr",
-        "SESSION_DRIVER": "cookie",
+        "SESSION_DRIVER": "database",
+        "SESSION_LIFETIME": "120",
         "SESSION_SECURE_COOKIE": "true",
-        "QUEUE_CONNECTION": "sync"
+        "SESSION_SAME_SITE": "lax",
+        "QUEUE_CONNECTION": "sync",
+        "DB_CONNECTION": "pgsql",
+        "DB_SSLMODE": "require"
     }
 }
