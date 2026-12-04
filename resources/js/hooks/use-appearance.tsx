@@ -11,7 +11,7 @@ const applyTheme = (appearance: Appearance) => {
 };
 
 const getSavedAppearance = (): Appearance => {
-    if (typeof window === 'undefined') return 'system';
+    if (typeof window === 'undefined') return 'light';
     try {
         const appearance = localStorage.getItem('appearance') as Appearance | null;
         if (appearance && ['light', 'dark', 'system'].includes(appearance)) {
@@ -27,7 +27,7 @@ const getSavedAppearance = (): Appearance => {
     } catch {
         // fallback
     }
-    return 'system';
+    return 'light';
 };
 
 const syncDashboardPreferences = (mode: Appearance) => {

@@ -70,11 +70,11 @@ export function SearchCommandDialog({ open, onOpenChange }: SearchCommandDialogP
                 category: 'Dashboards',
             },
             {
-                title: 'Status Tracking (8 Tahap)',
+                title: 'Status Tracking (9 Tahap)',
                 subtitle: 'Pelacakan linimasa & posisi berkas real-time',
                 url: '/status-tracking',
                 icon: GitCommitHorizontal,
-                badge: '8 Tahap',
+                badge: '9 Tahap',
                 category: 'Dashboards',
             },
             {

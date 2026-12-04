@@ -157,7 +157,7 @@ export default function Welcome() {
                         <Button asChild variant="outline" size="default" className="h-9 gap-1.5 px-4 text-xs rounded-lg">
                             <Link href={auth.user ? route('status-tracking.index') : route('login')}>
                                 <Ticket className="size-3.5 text-primary" />
-                                <span>Lacak Usulan (8 Tahap)</span>
+                                <span>Lacak Usulan (9 Tahap)</span>
                             </Link>
                         </Button>
                     </div>
@@ -209,23 +209,23 @@ export default function Welcome() {
                     </div>
                 </div>
 
-                {/* 8-Stage Interactive Visual Flow */}
+                {/* 9-Stage Interactive Visual Flow */}
                 <div className="bg-card space-y-4 rounded-xl border p-6 shadow-2xs">
                     <div className="flex flex-col gap-1 border-b pb-4 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <h2 className="text-foreground text-sm font-semibold tracking-tight">
-                                Alur 8 Tahapan Siklus Dokumen Pengajuan
+                                Alur 9 Tahapan Siklus Dokumen Pengajuan
                             </h2>
                             <p className="text-muted-foreground mt-0.5 text-xs">
                                 Standar Operasional Prosedur (SOP) alur pengusulan kegiatan hingga pencairan dana FSTI ITK
                             </p>
                         </div>
                         <span className="border-primary/20 bg-primary/10 text-primary self-start rounded-full border px-2.5 py-0.5 text-[10px] font-semibold sm:self-auto">
-                            8 Tahap Terintegrasi
+                            9 Tahap Terintegrasi
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-4 lg:grid-cols-8">
+                    <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3">
                         {stages.map((st) => (
                             <div
                                 key={st.num}
@@ -237,10 +237,10 @@ export default function Welcome() {
                                     </span>
                                     <span className="text-muted-foreground text-[9px] font-medium">{st.role}</span>
                                 </div>
-                                <h3 className="text-foreground mt-2 line-clamp-1 text-xs leading-tight font-semibold">
+                                <h3 className="text-foreground mt-2 line-clamp-2 text-xs leading-tight font-semibold">
                                     {st.title}
                                 </h3>
-                                <p className="text-muted-foreground mt-1 line-clamp-2 text-[10px] leading-normal">
+                                <p className="text-muted-foreground mt-1 line-clamp-3 text-[10px] leading-normal">
                                     {st.desc}
                                 </p>
                             </div>

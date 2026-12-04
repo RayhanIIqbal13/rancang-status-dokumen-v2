@@ -412,13 +412,13 @@ export default function StatusTrackingIndex({ activeDocument, accessibleDocument
                                 <WorkflowStepper currentStatus={activeDocument.status_terkini} stages={stages} />
 
                                 <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-                                    {/* 3 & 4. Status Timeline (All 8 stages in chronological order with visual states) */}
+                                    {/* 3 & 4. Status Timeline (All 9 stages in chronological order with visual states) */}
                                     <div className="space-y-4 lg:col-span-7">
                                         <Card className="border-border/80 shadow-xs">
                                             <CardHeader className="border-border/60 border-b p-5 pb-3">
                                                 <div className="flex items-center justify-between">
                                                     <div>
-                                                        <CardTitle className="text-base font-bold">Timeline 8 Tahap Siklus Dokumen</CardTitle>
+                                                        <CardTitle className="text-base font-bold">Timeline 9 Tahap Siklus Dokumen</CardTitle>
                                                         <CardDescription className="mt-0.5 text-xs">
                                                             Pelacakan berurutan dari pengajuan awal hingga pencairan dana SP2D
                                                         </CardDescription>

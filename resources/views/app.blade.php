@@ -17,7 +17,7 @@
                         }
                     }
                     var isDark = appearance === 'dark' || (
-                        (!appearance || appearance === 'system') &&
+                        appearance === 'system' &&
                         window.matchMedia('(prefers-color-scheme: dark)').matches
                     );
                     if (isDark) {

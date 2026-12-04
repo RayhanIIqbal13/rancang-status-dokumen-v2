@@ -1663,7 +1663,7 @@ function FormalReportDocument({
                                 </td>
                                 <td className="border border-black p-2 text-center font-semibold">-</td>
                                 <td className="border border-black p-2 text-neutral-800">
-                                    Dokumen dalam pengawasan siklus 8 alur SAK ITK
+                                    Dokumen dalam pengawasan siklus 9 alur SAK ITK
                                 </td>
                             </tr>
                         </tbody>
@@ -1671,11 +1671,11 @@ function FormalReportDocument({
                 </div>
             </div>
 
-            {/* BAGIAN II: SEBARAN 8 TAHAPAN ALUR DOKUMEN PENGAJUAN */}
+            {/* BAGIAN II: SEBARAN 9 TAHAPAN ALUR DOKUMEN PENGAJUAN */}
             <div className="mb-5 space-y-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-black flex items-center gap-1.5">
                     <span>II.</span>
-                    <span>DISTRIBUSI DOKUMEN PADA 8 TAHAPAN ALUR VERIFIKASI RESMI</span>
+                    <span>DISTRIBUSI DOKUMEN PADA 9 TAHAPAN ALUR VERIFIKASI RESMI</span>
                 </h2>
                 <div className="overflow-x-auto print:overflow-visible">
                     <table className="w-full min-w-[580px] print:min-w-0 border-collapse border border-black text-xs text-black">

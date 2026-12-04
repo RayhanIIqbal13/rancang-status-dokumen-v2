@@ -1245,7 +1245,7 @@ export default function DokumenCreate({
                         </div>
                     </div>
 
-                    {/* Bottom Row: Section 3 Upload (2 cols) & Alur 8 Tahap SOP Card (1 col) */}
+                    {/* Bottom Row: Section 3 Upload (2 cols) & Alur 9 Tahap SOP Card (1 col) */}
                     <div className="grid gap-5 lg:grid-cols-3">
                         <div className="lg:col-span-2 space-y-4">
                             {/* Section 3: File Upload Card */}
@@ -1462,7 +1462,7 @@ export default function DokumenCreate({
                                         <Sparkles className="size-3.5" />
                                     </div>
                                     <div>
-                                        <h3 className="text-foreground text-xs font-semibold">Alur 8 Tahapan Dokumen</h3>
+                                        <h3 className="text-foreground text-xs font-semibold">Alur 9 Tahapan Dokumen</h3>
                                         <p className="text-muted-foreground text-[11px]">SOP Verifikasi SAK ITK</p>
                                     </div>
                                 </div>
