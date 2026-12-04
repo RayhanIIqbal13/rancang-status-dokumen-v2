@@ -1,0 +1,50 @@
+# Render.com Free Blueprint — SIM-KEUANGAN FSTI ITK (v2)
+# 100% Gratis ($0 / Rp 0, Tanpa Kartu Kredit)
+# Cara pakai: Push repo ke GitHub -> buka https://dashboard.render.com -> New + -> Blueprint -> pilih repo ini!
+
+services:
+  - type: web
+    name: sim-keuangan-fsti-itk
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "SIM-Keuangan FSTI ITK"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: SESSION_DRIVER
+        value: file
+      - key: SESSION_LIFETIME
+        value: "120"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: AUTO_SEED_DEMO
+        value: "true"
+      # === DATABASE ===
+      # Default: SQLite (0-setup, langsung jalan tanpa konfigurasi DB tambahan!)
+      # Untuk DATABASE PERMANEN 100% GRATIS (data tidak pernah hilang saat sleep/redeploy):
+      #   1) Buat database gratis di https://neon.tech (PostgreSQL) tanpa kartu kredit
+      #   2) Di Render Dashboard -> Environment, ubah DB_CONNECTION jadi "pgsql",
+      #      tambahkan DB_URL = <Connection String dari Neon>, dan DB_SSLMODE = require
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /var/www/html/database/database.sqlite
