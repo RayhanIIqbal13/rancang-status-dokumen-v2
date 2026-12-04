@@ -23,15 +23,19 @@ $app = Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->report(function (Throwable $e) {
             if (getenv('VERCEL') || isset($_SERVER['VERCEL']) || str_starts_with(__DIR__, '/var/task')) {
+                $frames = array_slice(explode("\n", $e->getTraceAsString()), 0, 8);
                 error_log(sprintf(
-                    '[SIM_ERR] %s: %s (%s:%d)',
+                    "[SIM_ERR] %s: %s (%s:%d)\n%s",
                     get_class($e),
                     $e->getMessage(),
                     $e->getFile(),
-                    $e->getLine()
+                    $e->getLine(),
+                    implode("\n", $frames)
                 ));
+
+                return false;
             }
-        });
+        })->stop();
     })->create();
 
 // On read-only serverless runtimes (Vercel /var/task), redirect Laravel storage to writable /tmp/storage
