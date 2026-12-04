@@ -35,7 +35,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
 
                 return false;
             }
-        })->stop();
+        });
     })->create();
 
 // On read-only serverless runtimes (Vercel /var/task), redirect Laravel storage to writable /tmp/storage

@@ -2,6 +2,7 @@
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "version": 2,
     "framework": null,
+    "regions": ["sin1"],
     "buildCommand": "echo Using prebuilt Vite production assets",
     "outputDirectory": "public",
     "functions": {
