@@ -134,6 +134,32 @@ class BuktiPengeluaranController extends Controller
     }
 
     /**
+     * View/stream an uploaded SPJ proof file inline in browser (works on local & Vercel serverless).
+     */
+    public function viewFile(DokumenPengajuan $dokumenPengajuan, BuktiPengeluaran $buktiPengeluaran)
+    {
+        $this->authorize('view', $dokumenPengajuan);
+
+        if ($buktiPengeluaran->dokumen_pengajuan_id !== $dokumenPengajuan->id) {
+            abort(404, 'Bukti pengeluaran tidak ditemukan pada dokumen ini.');
+        }
+
+        if (! $buktiPengeluaran->file_digital || ! Storage::disk('public')->exists($buktiPengeluaran->file_digital)) {
+            abort(404, 'Berkas digital bukti SPJ tidak ditemukan di penyimpanan.');
+        }
+
+        $fullPath = Storage::disk('public')->path($buktiPengeluaran->file_digital);
+        $mime = Storage::disk('public')->mimeType($buktiPengeluaran->file_digital) ?? 'application/pdf';
+        $ext = pathinfo($fullPath, PATHINFO_EXTENSION) ?: 'pdf';
+        $safeFileName = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $dokumenPengajuan->nomor_pengajuan).'_SPJ_'.$buktiPengeluaran->id.'.'.$ext;
+
+        return response()->file($fullPath, [
+            'Content-Type' => $mime,
+            'Content-Disposition' => 'inline; filename="'.$safeFileName.'"',
+        ]);
+    }
+
+    /**
      * Remove the specified expense item.
      */
     public function destroy(DokumenPengajuan $dokumenPengajuan, BuktiPengeluaran $buktiPengeluaran): RedirectResponse

@@ -109,6 +109,7 @@ export interface BuktiPengeluaran {
     jenis_bukti: string;
     nominal: string | number;
     file_digital: string | null;
+    file_digital_url?: string | null;
     status_fisik: string;
     status_validasi_sbm: string;
     standar_biaya?: StandarBiaya | null;

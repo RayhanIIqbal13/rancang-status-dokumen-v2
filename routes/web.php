@@ -156,6 +156,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('dokumen-pengajuan/{dokumenPengajuan}/bukti-pengeluaran', [BuktiPengeluaranController::class, 'store'])
         ->name('dokumen-pengajuan.bukti-pengeluaran.store');
 
+    Route::get('dokumen-pengajuan/{dokumenPengajuan}/bukti-pengeluaran/{buktiPengeluaran}/view', [BuktiPengeluaranController::class, 'viewFile'])
+        ->name('dokumen-pengajuan.bukti-pengeluaran.view');
+
     Route::delete('dokumen-pengajuan/{dokumenPengajuan}/bukti-pengeluaran/{buktiPengeluaran}', [BuktiPengeluaranController::class, 'destroy'])
         ->name('dokumen-pengajuan.bukti-pengeluaran.destroy');
 

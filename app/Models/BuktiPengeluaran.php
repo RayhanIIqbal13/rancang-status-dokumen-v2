@@ -26,6 +26,7 @@ class BuktiPengeluaran extends Model
         'id_bukti',
         'id_dokumen',
         'id_sbm',
+        'file_digital_url',
     ];
 
     protected function casts(): array
@@ -48,6 +49,18 @@ class BuktiPengeluaran extends Model
     public function getIdSbmAttribute(): ?int
     {
         return $this->standar_biaya_id;
+    }
+
+    public function getFileDigitalUrlAttribute(): ?string
+    {
+        if (! $this->file_digital) {
+            return null;
+        }
+
+        return route('dokumen-pengajuan.bukti-pengeluaran.view', [
+            'dokumenPengajuan' => $this->dokumen_pengajuan_id,
+            'buktiPengeluaran' => $this->id,
+        ]);
     }
 
     /**

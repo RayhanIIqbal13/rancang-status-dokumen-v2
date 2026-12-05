@@ -1230,7 +1230,7 @@ export default function LaporanIndex({
                                                     <div className="flex items-center justify-end gap-1.5">
                                                         {bukti.file_digital ? (
                                                             <a
-                                                                href={`/storage/${bukti.file_digital}`}
+                                                                href={bukti.file_digital_url || `/storage/${bukti.file_digital}`}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
                                                                 className="border-input hover:bg-muted text-foreground inline-flex h-7 items-center gap-1 rounded-md border px-2 text-xs transition-colors"

@@ -68,9 +68,14 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
     const isApplicant = _currentUser?.role === 'pengusul';
     const isStaffKeuanganOrAdmin = _currentUser?.role === 'staf_keuangan' || _currentUser?.role === 'admin';
     const isSpjStageEditable =
-        document.status_terkini === 'Disetujui' ||
-        document.status_terkini === 'SPJ Diverifikasi' ||
+        document.status_terkini === 'Disetujui, Kegiatan Berjalan' ||
+        document.status_terkini === 'SPJ Diterima & Diverifikasi' ||
         Boolean(document.is_spj_revision);
+    const isSpjLockedAfterSubmission =
+        document.status_terkini === 'Diteruskan ke PPK' ||
+        document.status_terkini === 'Diproses di SAKTI' ||
+        document.status_terkini === 'Dana Cair';
+    const isSpjUploaderRole = _currentUser?.role === 'pengusul' || _currentUser?.role === 'admin';
     const canAddSpj =
         _currentUser?.role === 'admin' ||
         (_currentUser?.role === 'pengusul' && isSpjStageEditable);
@@ -877,14 +882,8 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                             Daftar bukti kuitansi dan kesesuaian terhadap batas tarif Standar Biaya Masukan
                                         </p>
                                     </div>
-                                    {canAddSpj ? (
-                                        [
-                                            'Disetujui, Kegiatan Berjalan',
-                                            'SPJ Diterima & Diverifikasi',
-                                            'Diteruskan ke PPK',
-                                            'Diproses di SAKTI',
-                                            'Dana Cair',
-                                        ].includes(document.status_terkini) || Boolean(document.is_spj_revision) ? (
+                                    {isSpjUploaderRole ? (
+                                        canAddSpj ? (
                                             <Dialog open={openSpjDialog} onOpenChange={(val) => { if (!val) handleCloseSpjDialog(); else setOpenSpjDialog(true); }}>
                                             <DialogTrigger asChild>
                                                 <Button size="sm" className="gap-1.5 shadow-xs">
@@ -1165,7 +1164,13 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                 ) : (
                                     <div className="flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-700 dark:text-amber-400 font-medium">
                                         <Lock className="size-3.5 shrink-0" />
-                                        <span>Unggah SPJ dikunci hingga kegiatan disetujui Pimpinan</span>
+                                        <span>
+                                            {isSpjLockedAfterSubmission
+                                                ? 'Bukti SPJ terkunci (berkas telah diteruskan ke PPK / SAKTI / Dana Cair)'
+                                                : document.status_terkini === 'Ditolak'
+                                                  ? 'Pengajuan ditolak — unggah bukti SPJ tidak tersedia'
+                                                  : 'Unggah SPJ dikunci hingga kegiatan disetujui Pimpinan'}
+                                        </span>
                                     </div>
                                 )
                             ) : (
@@ -1304,13 +1309,13 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                                         </span>
                                                         {bukti.file_digital && (
                                                             <a
-                                                                href={`/storage/${bukti.file_digital}`}
+                                                                href={bukti.file_digital_url || `/storage/${bukti.file_digital}`}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
                                                                 className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
                                                             >
                                                                 <FileText className="size-3" />
-                                                                <span>Lihat Berkas PDF</span>
+                                                                <span>Lihat Berkas SPJ</span>
                                                             </a>
                                                         )}
                                                     </div>
