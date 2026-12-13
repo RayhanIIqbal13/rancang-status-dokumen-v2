@@ -390,7 +390,7 @@ class DokumenPengajuanController extends Controller
         }
 
         if ($dokumenPengajuan->status_terkini !== DocumentStatus::MenungguSK) {
-            return back()->with('error', "Keputusan Pimpinan hanya dapat diberikan saat berkas berada di tahap 'Menunggu SK / Penetapan Universitas' (status saat ini: {$dokumenPengajuan->status_terkini->label()}).");
+            return back()->with('error', "Keputusan Pimpinan hanya dapat diberikan saat berkas berada di tahap 'Menunggu SK / Penetapan Institut' (status saat ini: {$dokumenPengajuan->status_terkini->label()}).");
         }
 
         $validated = $request->validate([

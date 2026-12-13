@@ -294,7 +294,7 @@ export function SearchCommandDialog({ open, onOpenChange }: SearchCommandDialogP
                 return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900';
             case 'Perlu Revisi':
                 return 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900';
-            case 'Menunggu SK / Penetapan Universitas':
+            case 'Menunggu SK / Penetapan Institut':
                 return 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900';
             case 'Disetujui, Kegiatan Berjalan':
                 return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900';

@@ -61,7 +61,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         autoComplete="email"
                         value={data.email}
                         onChange={(e) => setData('email', e.target.value)}
-                        placeholder="nama@univ.ac.id"
+                        placeholder="nama@itk.ac.id"
                         className="h-8 text-xs"
                     />
                     <InputError message={errors.email} />
@@ -128,7 +128,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         </button>
                         <button
                             type="button"
-                            onClick={() => fillDemo('stafkeuangan@univ.ac.id')}
+                            onClick={() => fillDemo('tendik@itk.ac.id')}
                             className="bg-muted/40 hover:bg-muted hover:border-primary/50 rounded-md border p-1.5 text-left text-[11px] transition-colors"
                         >
                             <span className="text-foreground block font-semibold">Staf Keuangan</span>
@@ -136,19 +136,19 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         </button>
                         <button
                             type="button"
-                            onClick={() => fillDemo('pimpinan@univ.ac.id')}
+                            onClick={() => fillDemo('pimpinan@itk.ac.id')}
                             className="bg-muted/40 hover:bg-muted hover:border-primary/50 rounded-md border p-1.5 text-left text-[11px] transition-colors"
                         >
                             <span className="text-foreground block font-semibold">Pimpinan</span>
-                            <span className="text-muted-foreground text-[10px]">Prof. Bambang</span>
+                            <span className="text-muted-foreground text-[10px]">Pimpinan FSTI ITK</span>
                         </button>
                         <button
                             type="button"
-                            onClick={() => fillDemo('admin@univ.ac.id')}
+                            onClick={() => fillDemo('admin@itk.ac.id')}
                             className="bg-muted/40 hover:bg-muted hover:border-primary/50 rounded-md border p-1.5 text-left text-[11px] transition-colors"
                         >
                             <span className="text-foreground block font-semibold">Admin Pusat</span>
-                            <span className="text-muted-foreground text-[10px]">Superuser</span>
+                            <span className="text-muted-foreground text-[10px]">Administrator SAK ITK</span>
                         </button>
                     </div>
                 </div>

@@ -15,7 +15,7 @@ const allStages: DocumentStatusType[] = [
     'Diajukan',
     'Verifikasi Fakultas',
     'Perlu Revisi',
-    'Menunggu SK / Penetapan Universitas',
+    'Menunggu SK / Penetapan Institut',
     'Disetujui, Kegiatan Berjalan',
     'SPJ Diterima & Diverifikasi',
     'Diteruskan ke PPK',
@@ -34,7 +34,7 @@ export function WorkflowStepper({ currentStatus, stages, className = '', isSpjRe
         Diajukan: Send,
         'Verifikasi Fakultas': FileSearch,
         'Perlu Revisi': AlertTriangle,
-        'Menunggu SK / Penetapan Universitas': Clock,
+        'Menunggu SK / Penetapan Institut': Clock,
         'Disetujui, Kegiatan Berjalan': Sparkles,
         'SPJ Diterima & Diverifikasi': FileCheck,
         'Diteruskan ke PPK': Building2,
@@ -45,11 +45,11 @@ export function WorkflowStepper({ currentStatus, stages, className = '', isSpjRe
     // Cleanly formats each stage label across 1 or 2 lines so words never get cut off
     const renderStageTitle = (name: DocumentStatusType) => {
         switch (name) {
-            case 'Menunggu SK / Penetapan Universitas':
+            case 'Menunggu SK / Penetapan Institut':
                 return (
                     <>
                         <span className="block whitespace-nowrap">Menunggu SK /</span>
-                        <span className="block whitespace-nowrap">Penetapan Universitas</span>
+                        <span className="block whitespace-nowrap">Penetapan Institut</span>
                     </>
                 );
             case 'Disetujui, Kegiatan Berjalan':

@@ -130,10 +130,10 @@ Jika database masih kosong (`users = 0`) dan `AUTO_SEED_DEMO=true`, sistem otoma
 | Peran (Role) | Nama Akun | Email Login | Password |
 | :--- | :--- | :--- | :--- |
 | **Pengusul (Mahasiswa)** | Raihan Iqbal (SI) | `10231080@student.itk.ac.id` | `password` |
-| **Pengusul (Dosen)** | Dr. Ir. Hendra Wijaya | `dosen.teknik@univ.ac.id` | `password` |
-| **Staf Keuangan (Tendik)** | Dwitami, S.E. | `stafkeuangan@univ.ac.id` | `password` |
-| **Pimpinan (Wadek II / Dekan)** | Prof. Dr. Bambang Supriyadi | `pimpinan@univ.ac.id` | `password` |
-| **Administrator Sistem** | Administrator Sistem | `admin@univ.ac.id` | `password` |
+| **Pengusul (Dosen)** | Dr. Eng. Siti Nurhaliza, S.T., M.T. | `dosen.fsti@itk.ac.id` | `password` |
+| **Staf Keuangan (Tendik)** | Dwitami, S.E. | `tendik@itk.ac.id` | `password` |
+| **Pimpinan (Wadek II / Dekan)** | Prof. Dr. Ir. Dekan FSTI ITK | `pimpinan@itk.ac.id` | `password` |
+| **Administrator Sistem** | Administrator Sistem SAK ITK | `admin@itk.ac.id` | `password` |
 
 > **Catatan Keamanan:** Jika aplikasi akan dipakai operasional nyata (bukan demo), ubah password seluruh akun lewat menu **Manajemen Pengguna** dan set `AUTO_SEED_DEMO=false`.
 

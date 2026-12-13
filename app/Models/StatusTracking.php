@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DocumentStatusCast;
 use App\Enums\DocumentStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,7 +34,7 @@ class StatusTracking extends Model
     protected function casts(): array
     {
         return [
-            'tahap' => DocumentStatus::class,
+            'tahap' => DocumentStatusCast::class,
             'waktu_update' => 'datetime',
         ];
     }

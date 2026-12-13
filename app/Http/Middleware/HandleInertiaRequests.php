@@ -65,7 +65,7 @@ class HandleInertiaRequests extends Middleware
                             DocumentStatus::Ditolak->value,
                         ]);
                 } elseif ($user->isPimpinan()) {
-                    // Pimpinan hanya menerima notifikasi dokumen yang telah mencapai tahap Menunggu SK / Penetapan Universitas
+                    // Pimpinan hanya menerima notifikasi dokumen yang telah mencapai tahap Menunggu SK / Penetapan Institut
                     $query->where('status_terkini', DocumentStatus::MenungguSK->value);
                 } else {
                     $query->whereIn('status_terkini', [

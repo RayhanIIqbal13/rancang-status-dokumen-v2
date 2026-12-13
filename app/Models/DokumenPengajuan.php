@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\DocumentStatusCast;
 use App\Enums\DocumentStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -89,7 +90,7 @@ class DokumenPengajuan extends Model
             'tgl_pelaksanaan' => 'date',
             'total_usulan' => 'decimal:2',
             'rab_items' => 'array',
-            'status_terkini' => DocumentStatus::class,
+            'status_terkini' => DocumentStatusCast::class,
         ];
     }
 

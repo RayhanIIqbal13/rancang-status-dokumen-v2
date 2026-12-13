@@ -130,7 +130,7 @@ export function NotificationDropdown() {
                                 {userRole === 'pengusul'
                                     ? 'Belum ada pembaruan status usulan atau persetujuan SPJ saat ini.'
                                     : userRole === 'pimpinan'
-                                      ? 'Tidak ada usulan berkas dalam antrean Menunggu SK / Penetapan Universitas saat ini.'
+                                      ? 'Tidak ada usulan berkas dalam antrean Menunggu SK / Penetapan Institut saat ini.'
                                       : 'Tidak ada proposal atau berkas SPJ baru dalam antrean verifikasi saat ini.'}
                             </span>
                         </div>
@@ -139,7 +139,7 @@ export function NotificationDropdown() {
                             const isUnread = !readIds.includes(item.id);
                             const isSpj = item.type === 'spj_diverifikasi' || item.status_terkini === 'SPJ Diterima & Diverifikasi';
                             const isApproved = item.type === 'approved_upload_spj' || item.type === 'proposal_disetujui' || item.status_terkini === 'Disetujui, Kegiatan Berjalan';
-                            const isNeedsApproval = item.type === 'needs_approval' || item.status_terkini === 'Menunggu SK / Penetapan Universitas' || item.status_terkini === 'Verifikasi Fakultas' || item.type === 'new_proposal' || item.type === 'verifikasi_fakultas';
+                            const isNeedsApproval = item.type === 'needs_approval' || item.status_terkini === 'Menunggu SK / Penetapan Institut' || item.status_terkini === 'Verifikasi Fakultas' || item.type === 'new_proposal' || item.type === 'verifikasi_fakultas';
 
                             return (
                                 <DropdownMenuItem
@@ -267,7 +267,7 @@ export function NotificationDropdown() {
                                             ) : isNeedsApproval ? (
                                                 <span className="py-0.2 inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-500/15 px-1.5 text-[9px] font-bold text-amber-700 dark:border-amber-800 dark:text-amber-300">
                                                     <Clock className="size-2.5" />
-                                                    {item.status_terkini === 'Menunggu SK / Penetapan Universitas' ? 'Perlu SK & Persetujuan Dekanat \u2192' : 'Perlu Verifikasi Berkas \u2192'}
+                                                    {item.status_terkini === 'Menunggu SK / Penetapan Institut' ? 'Perlu SK & Persetujuan Dekanat \u2192' : 'Perlu Verifikasi Berkas \u2192'}
                                                 </span>
                                             ) : (
                                                 <span className="py-0.2 inline-flex items-center rounded-md border border-blue-200 bg-blue-500/10 px-1.5 text-[9px] font-semibold text-blue-600 dark:border-blue-900 dark:text-blue-400">

@@ -47,7 +47,7 @@ class DokumenTrackingSeeder extends Seeder
         $applicant1 = $studentUser;
 
         User::updateOrCreate(
-            ['email' => 'pengusul@univ.ac.id'],
+            ['email' => 'pengusul@itk.ac.id'],
             [
                 'name' => 'Raihan Iqbal (Mahasiswa)',
                 'nip_nim' => '10211068',
@@ -58,7 +58,7 @@ class DokumenTrackingSeeder extends Seeder
         );
 
         $applicant2 = User::updateOrCreate(
-            ['email' => 'dosen.teknik@univ.ac.id'],
+            ['email' => 'dosen.fsti@itk.ac.id'],
             [
                 'name' => 'Dr. Eng. Siti Nurhaliza, S.T., M.T.',
                 'nip_nim' => '198902112015042001',
@@ -81,7 +81,7 @@ class DokumenTrackingSeeder extends Seeder
         );
 
         $financeStaff = User::updateOrCreate(
-            ['email' => 'stafkeuangan@univ.ac.id'],
+            ['email' => 'stafkeuangan@itk.ac.id'],
             [
                 'name' => 'Dwitami, S.E. (Tendik Verifikator)',
                 'nip_nim' => '199304122019032014',
@@ -104,7 +104,7 @@ class DokumenTrackingSeeder extends Seeder
         );
 
         User::updateOrCreate(
-            ['email' => 'pimpinan@univ.ac.id'],
+            ['email' => 'pimpinan.fsti@itk.ac.id'],
             [
                 'name' => 'Prof. Dr. Ir. Bambang Sutrisno, M.Eng.',
                 'nip_nim' => '196811201993031003',
@@ -127,7 +127,7 @@ class DokumenTrackingSeeder extends Seeder
         );
 
         User::updateOrCreate(
-            ['email' => 'admin@univ.ac.id'],
+            ['email' => 'admin.fsti@itk.ac.id'],
             [
                 'name' => 'Administrator Sistem SAK ITK',
                 'nip_nim' => '199201012018011001',
@@ -238,7 +238,7 @@ class DokumenTrackingSeeder extends Seeder
             'waktu_update' => now()->subDays(2),
         ]);
 
-        // Document 4: Menunggu SK / Penetapan Universitas (Stage 4)
+        // Document 4: Menunggu SK / Penetapan Institut (Stage 4)
         $doc4 = DokumenPengajuan::updateOrCreate(
             ['nomor_pengajuan' => 'PROP/2026/0004'],
             [
@@ -274,7 +274,7 @@ class DokumenTrackingSeeder extends Seeder
             'user_id' => $financeStaff->id,
             'tahap' => DocumentStatus::MenungguSK,
             'posisi_berkas' => DocumentStatus::MenungguSK->defaultPosisiBerkas(),
-            'catatan' => 'Berkas pengajuan riset telah diteruskan ke Biro Perencanaan dan Keuangan Universitas untuk penerbitan SK Rektor.',
+            'catatan' => 'Berkas pengajuan riset telah diteruskan ke Biro Perencanaan dan Keuangan Institut untuk penerbitan SK Rektor.',
             'waktu_update' => now()->subDays(5),
         ]);
 
@@ -407,7 +407,7 @@ class DokumenTrackingSeeder extends Seeder
             [
                 'user_id' => $applicant1->id,
                 'nama_kegiatan' => 'Sertifikasi Kompetensi Cloud Computing AWS Mahasiswa',
-                'jenis_anggaran' => 'RKA-K/L Universitas',
+                'jenis_anggaran' => 'RKA-K/L Institut',
                 'kode_akun' => '521219 - Belanja Barang Non Operasional Lainnya',
                 'uraian' => 'Program sertifikasi internasional AWS Certified Cloud Practitioner untuk 40 mahasiswa berprestasi.',
                 'tgl_pelaksanaan' => now()->subWeeks(3)->format('Y-m-d'),
@@ -584,26 +584,26 @@ class DokumenTrackingSeeder extends Seeder
             ['PROP/2026/0009', $applicant1->id, 'Pengembangan Smart Campus IoT Sensor Node & Gateway Kampus Terpadu', 'BOPTN (Bantuan Operasional PTN)', 'Implementasi jaringan sensor node pengukur suhu, kelembaban, dan polusi udara kampus terpadu.', 82, 34000000.00, DocumentStatus::DanaCair],
             ['PROP/2026/0010', $applicant2->id, 'Publikasi Ilmiah Bereputasi Internasional Bidang Renewable Energy', 'Dana Riset & Publikasi', 'Bantuan publikasi jurnal Q1 bereputasi tinggi IEEE Transactions on Sustainable Energy.', 78, 50000000.00, DocumentStatus::DanaCair],
             ['PROP/2026/0011', $applicant1->id, 'Workshop Penulisan Buku Ajar dan Hak Kekayaan Intelektual (HKI)', 'PNBP Fakultas', 'Pelatihan dan pendampingan 25 dosen dalam mendaftarkan hak cipta modul ajar ke DJKI Kemenkumham.', 75, 16500000.00, DocumentStatus::DanaCair],
-            ['PROP/2026/0012', $applicant2->id, 'Pengadaan Lisensi Software Simulasi MATLAB & ANSYS Laboratorium Komputasi', 'RKA-K/L Universitas', 'Perpanjangan lisensi tahunan campus-wide software engineering & computation 2026/2027.', 71, 68000000.00, DocumentStatus::DanaCair],
+            ['PROP/2026/0012', $applicant2->id, 'Pengadaan Lisensi Software Simulasi MATLAB & ANSYS Laboratorium Komputasi', 'RKA-K/L Institut', 'Perpanjangan lisensi tahunan campus-wide software engineering & computation 2026/2027.', 71, 68000000.00, DocumentStatus::DanaCair],
             ['PROP/2026/0013', $applicant1->id, 'Bimbingan Teknis Akreditasi Unggul LAM-INFOKOM Program Studi Informatika', 'PNBP Fakultas', 'Konsinyering 3 hari asesmen lapangan dan penyusunan LED/LKPS bersama asesor eksternal.', 66, 22000000.00, DocumentStatus::DiprosesSakti],
             ['PROP/2026/0014', $applicant2->id, 'Seminar Internasional IEEE International Conference on Cybernetics and Robotics', 'BOPTN (Bantuan Operasional PTN)', 'Sponsorship dan delegasi 5 paper dosen pada konferensi internasional di Bali.', 62, 42000000.00, DocumentStatus::DiprosesSakti],
             ['PROP/2026/0015', $applicant1->id, 'Penyelenggaraan Expo Kewirausahaan Mahasiswa dan Inkubator Bisnis', 'Kegiatan Kemahasiswaan', 'Pameran 40 produk tenant inovasi startup mahasiswa fakultas.', 57, 27500000.00, DocumentStatus::SpjDiverifikasi],
-            ['PROP/2026/0016', $applicant1->id, 'Peningkatan Kapasitas Laboratorium Jaringan Komputer dan Keamanan Siber', 'RKA-K/L Universitas', 'Pengadaan rack server, firewall appliance, dan switch managed Cisco 48-port.', 53, 85000000.00, DocumentStatus::SpjDiverifikasi],
+            ['PROP/2026/0016', $applicant1->id, 'Peningkatan Kapasitas Laboratorium Jaringan Komputer dan Keamanan Siber', 'RKA-K/L Institut', 'Pengadaan rack server, firewall appliance, dan switch managed Cisco 48-port.', 53, 85000000.00, DocumentStatus::SpjDiverifikasi],
             ['PROP/2026/0017', $applicant2->id, 'Riset Terapan Baterai Kendaraan Listrik dan Sistem Manajemen Energi', 'Dana Riset & Publikasi', 'Pengujian siklus pengisian cepat modul baterai LiFePO4 untuk prototipe mobil listrik kampus.', 49, 75000000.00, DocumentStatus::Disetujui],
             ['PROP/2026/0018', $applicant2->id, 'Pengabdian Masyarakat: Pengolahan Sampah Organik Menjadi Biogas di Desa Binaan', 'Hibah Pengabdian Masyarakat', 'Instalasi reaktor biodigester portabel 500L dan pelatihan kelompok tani desa binaan.', 46, 19500000.00, DocumentStatus::Disetujui],
             ['PROP/2026/0019', $applicant1->id, 'Kuliah Pakar Internasional Data Science & Quantum Computing', 'BOPTN (Bantuan Operasional PTN)', 'Kuliah tamu hybrid dengan pemateri Principal AI Researcher dari NUS Singapura.', 43, 14000000.00, DocumentStatus::Disetujui],
             ['PROP/2026/0020', $applicant1->id, 'Penyusunan Kurikulum Program MBKM Magang Industri Bersertifikat', 'PNBP Fakultas', 'FGD kurikulum kemitraan bersama 8 perusahaan teknologi dan BUMN mitra kampus.', 40, 18000000.00, DocumentStatus::Disetujui],
             ['PROP/2026/0021', $applicant2->id, 'Pelatihan Asesor Penjaminan Mutu Internal (SPMI) Fakultas', 'PNBP Fakultas', 'Penyegaran dan sertifikasi 15 auditor mutu internal tingkat fakultas.', 36, 13500000.00, DocumentStatus::MenungguSK],
-            ['PROP/2026/0022', $applicant1->id, 'Pengembangan Platform E-Learning Terintegrasi Single Sign-On (SSO)', 'RKA-K/L Universitas', 'Integrasi Moodle LMS fakultas dengan identity provider Google Workspace dan SIAKAD.', 33, 39000000.00, DocumentStatus::MenungguSK],
+            ['PROP/2026/0022', $applicant1->id, 'Pengembangan Platform E-Learning Terintegrasi Single Sign-On (SSO)', 'RKA-K/L Institut', 'Integrasi Moodle LMS fakultas dengan identity provider Google Workspace dan SIAKAD.', 33, 39000000.00, DocumentStatus::MenungguSK],
             ['PROP/2026/0023', $applicant2->id, 'Program Kreativitas Mahasiswa (PKM) Nasional Menuju PIMNAS 2026', 'Kegiatan Kemahasiswaan', 'Pendampingan intensif reviewer nasional bagi 12 proposal lolos pendanaan Dikti.', 29, 25000000.00, DocumentStatus::MenungguSK],
-            ['PROP/2026/0024', $applicant2->id, 'Pengadaan Peralatan Praktikum Microcontroller & Robotics', 'RKA-K/L Universitas', 'Pembelian 30 kit STM32 ARM Cortex-M4 dan komponen modul sensor aktuator.', 25, 55000000.00, DocumentStatus::PerluRevisi],
+            ['PROP/2026/0024', $applicant2->id, 'Pengadaan Peralatan Praktikum Microcontroller & Robotics', 'RKA-K/L Institut', 'Pembelian 30 kit STM32 ARM Cortex-M4 dan komponen modul sensor aktuator.', 25, 55000000.00, DocumentStatus::PerluRevisi],
             ['PROP/2026/0025', $applicant2->id, 'Konferensi Nasional Pendidikan Teknik Elektro dan Informatika', 'PNBP Fakultas', 'Penyelenggaraan simposium nasional kurikulum pendidikan vokasi dan sarjana teknik.', 22, 21000000.00, DocumentStatus::PerluRevisi],
             ['PROP/2026/0026', $applicant1->id, 'Uji Sertifikasi Kompetensi Profesi Analis Sistem dan Data', 'BOPTN (Bantuan Operasional PTN)', 'Pelaksanaan uji kompetensi BNSP skema Associate Data Scientist bagi 35 mahasiswa.', 18, 31500000.00, DocumentStatus::VerifikasiFakultas],
             ['PROP/2026/0027', $applicant1->id, 'Workshop Penulisan Proposal Hibah Kedaireka Matching Fund 2026', 'PNBP Fakultas', 'Coaching clinic penajaman kemitraan DUDI dan anggaran RAB hibah Matching Fund.', 15, 15000000.00, DocumentStatus::VerifikasiFakultas],
             ['PROP/2026/0028', $applicant2->id, 'Rintisan Kerja Sama Riset Transisi Energi dengan Institut Teknologi Bandung', 'Dana Riset & Publikasi', 'Kunjungan kerja saintifik dan penandatanganan MoA joint research konsorsium energi bersih.', 12, 29000000.00, DocumentStatus::VerifikasiFakultas],
-            ['PROP/2026/0029', $applicant1->id, 'Pengembangan Sistem Repository Arsip Riset Dosen dan Tugas Akhir', 'RKA-K/L Universitas', 'Instalasi server DSpace dan digitalisasi berkas tugas akhir mahasiswa prodi.', 9, 26000000.00, DocumentStatus::Diajukan],
+            ['PROP/2026/0029', $applicant1->id, 'Pengembangan Sistem Repository Arsip Riset Dosen dan Tugas Akhir', 'RKA-K/L Institut', 'Instalasi server DSpace dan digitalisasi berkas tugas akhir mahasiswa prodi.', 9, 26000000.00, DocumentStatus::Diajukan],
             ['PROP/2026/0030', $applicant1->id, 'Seminar Karir dan Job Fair Industri Teknologi Informasi 2026', 'Kegiatan Kemahasiswaan', 'Penyelenggaraan bursa kerja khusus IT menghadirkan 20 startup dan corporate partners.', 6, 20000000.00, DocumentStatus::Diajukan],
-            ['PROP/2026/0031', $applicant2->id, 'Pengadaan Perangkat VR/AR untuk Laboratorium Interaksi Manusia dan Komputer', 'RKA-K/L Universitas', 'Pembelian 4 unit headset Meta Quest 3 dan workstation GPU RTX 4080.', 3, 62000000.00, DocumentStatus::Diajukan],
+            ['PROP/2026/0031', $applicant2->id, 'Pengadaan Perangkat VR/AR untuk Laboratorium Interaksi Manusia dan Komputer', 'RKA-K/L Institut', 'Pembelian 4 unit headset Meta Quest 3 dan workstation GPU RTX 4080.', 3, 62000000.00, DocumentStatus::Diajukan],
             ['PROP/2026/0032', $applicant1->id, 'Penyusunan Evaluasi Kinerja Dosen dan Rencana Kerja Tahunan 2027', 'PNBP Fakultas', 'Rapat kerja penyusunan target IKU fakultas dan penetapan rencana program 2027.', 1, 17500000.00, DocumentStatus::Diajukan],
         ];
 

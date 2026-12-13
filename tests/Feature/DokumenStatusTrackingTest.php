@@ -179,7 +179,7 @@ test('applicant cannot set staff-restricted stages', function () {
     $response = $this->actingAs($this->applicant)
         ->post(route('dokumen-pengajuan.status.store', $document), [
             'tahap' => DocumentStatus::DanaCair->value,
-            'posisi_berkas' => 'Bendahara',
+            'posisi_berkas' => 'Selesai (Staf Keuangan)',
         ]);
 
     // Authorization check fails (either 403 or validation error based on role)
@@ -1062,7 +1062,7 @@ test('status transition cannot skip stages sequentially (anti loncat-loncat)', f
     $response = $this->actingAs($this->financeStaff)
         ->post(route('dokumen-pengajuan.status.store', $document), [
             'tahap' => DocumentStatus::DanaCair->value,
-            'posisi_berkas' => 'Bendahara',
+            'posisi_berkas' => 'Selesai (Staf Keuangan)',
             'catatan' => 'Langsung cairkan tanpa SPJ dan SK.',
         ]);
 
@@ -1197,7 +1197,7 @@ test('finance staff can advance status through Diteruskan ke PPK, Diproses di SA
     $resToPpk = $this->actingAs($this->financeStaff)
         ->post(route('dokumen-pengajuan.status.store', $document), [
             'tahap' => DocumentStatus::DiteruskanPPK->value,
-            'posisi_berkas' => 'Ruang PPK Universitas / Fakultas',
+            'posisi_berkas' => 'Ruang PPK Institut / Fakultas',
             'catatan' => 'SPJ lengkap diverifikasi staf keuangan, diteruskan ke Pejabat Pembuat Komitmen.',
         ]);
 
@@ -1205,11 +1205,11 @@ test('finance staff can advance status through Diteruskan ke PPK, Diproses di SA
     $document->refresh();
     expect($document->status_terkini)->toBe(DocumentStatus::DiteruskanPPK);
 
-    // Step 2: PPK authorizes, Staff/Operator records in SAKTI
+    // Step 2: PPK authorizes, Staf Keuangan records in SAKTI
     $resToSakti = $this->actingAs($this->financeStaff)
         ->post(route('dokumen-pengajuan.status.store', $document), [
             'tahap' => DocumentStatus::DiprosesSakti->value,
-            'posisi_berkas' => 'Operator SAKTI FSTI',
+            'posisi_berkas' => 'Staf Keuangan (Modul SAKTI)',
             'catatan' => 'Disetujui PPK, SPM/SPP diinputkan pada aplikasi SAKTI Kemenkeu.',
         ]);
 
@@ -1221,7 +1221,7 @@ test('finance staff can advance status through Diteruskan ke PPK, Diproses di SA
     $resBlocked = $this->actingAs($this->financeStaff)
         ->post(route('dokumen-pengajuan.status.store', $document), [
             'tahap' => DocumentStatus::DanaCair->value,
-            'posisi_berkas' => 'Bendahara Pengeluaran (Selesai)',
+            'posisi_berkas' => 'Selesai (Staf Keuangan)',
             'catatan' => 'Mencoba mencairkan tanpa mencatat data realisasi SAKTI.',
         ]);
 
@@ -1239,11 +1239,11 @@ test('finance staff can advance status through Diteruskan ke PPK, Diproses di SA
         ])
         ->assertRedirect();
 
-    // Step 3c: Now Treasury can safely finalize disbursement (Dana Cair)
+    // Step 3c: Now Staf Keuangan can safely finalize disbursement (Dana Cair)
     $resToCair = $this->actingAs($this->financeStaff)
         ->post(route('dokumen-pengajuan.status.store', $document), [
             'tahap' => DocumentStatus::DanaCair->value,
-            'posisi_berkas' => 'Bendahara Pengeluaran (Selesai)',
+            'posisi_berkas' => 'Selesai (Staf Keuangan)',
             'catatan' => 'SP2D terbit, dana telah ditransfer ke rekening pengusul.',
         ]);
 
@@ -1295,7 +1295,7 @@ test('finance staff cannot advance document to Diteruskan ke PPK without proof o
     $response = $this->actingAs($this->financeStaff)
         ->post(route('dokumen-pengajuan.status.store', $document), [
             'tahap' => DocumentStatus::DiteruskanPPK->value,
-            'posisi_berkas' => 'Ruang PPK Universitas / Fakultas',
+            'posisi_berkas' => 'Ruang PPK Institut / Fakultas',
             'catatan' => 'Mencoba teruskan ke PPK padahal bukti kuitansi masih kosong.',
         ]);
 
@@ -1663,6 +1663,28 @@ test('realisasi anggaran cleanly extracts plain catatan without exposing raw jso
     ]);
     $realisasi->refresh();
     expect($realisasi->catatan)->toBe('Catatan terselamatkan');
+});
+
+test('document status enum uses standardized Institut and Staf Keuangan terminology', function () {
+    expect(DocumentStatus::MenungguSK->value)->toBe('Menunggu SK / Penetapan Institut');
+    expect(DocumentStatus::MenungguSK->description())->toContain('institut');
+    expect(DocumentStatus::MenungguSK->description())->not->toContain('universitas');
+    expect(DocumentStatus::MenungguSK->defaultPosisiBerkas())->toBe('Biro Perencanaan & Keuangan Institut');
+
+    expect(DocumentStatus::DiprosesSakti->updatedByDescription())->toBe('Staf Keuangan');
+    expect(DocumentStatus::DiprosesSakti->defaultPosisiBerkas())->toBe('Staf Keuangan (Modul SAKTI)');
+
+    expect(DocumentStatus::DanaCair->updatedByDescription())->toBe('Staf Keuangan');
+    expect(DocumentStatus::DanaCair->defaultPosisiBerkas())->toBe('Selesai (Staf Keuangan)');
+
+    foreach (DocumentStatus::stages() as $stage) {
+        expect($stage['value'])->not->toContain('Universitas');
+        expect($stage['updated_by'])->not->toContain('Operator SAKTI');
+        expect($stage['updated_by'])->not->toContain('Bendahara Pengeluaran');
+        expect($stage['default_posisi'])->not->toContain('Universitas');
+        expect($stage['default_posisi'])->not->toContain('Operator SAKTI');
+        expect($stage['default_posisi'])->not->toContain('Bendahara Pengeluaran');
+    }
 });
 
 

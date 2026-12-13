@@ -1512,11 +1512,11 @@ function FormalReportDocument({
         'Diajukan': 'Staf Pengusul / Unit Pemohon',
         'Verifikasi Fakultas': 'Subbag Keuangan Fakultas',
         'Perlu Revisi': 'Pengusul (Perbaikan Berkas/SBM)',
-        'Menunggu SK / Penetapan Universitas': 'Bagian Keuangan & Perencanaan Rektorat',
+        'Menunggu SK / Penetapan Institut': 'Biro Perencanaan & Keuangan Institut',
         'Disetujui, Kegiatan Berjalan': 'Pengusul / Pimpinan Unit Pelaksana',
         'SPJ Diterima & Diverifikasi': 'Tim Verifikator Kuitansi SPJ Fakultas',
         'Diteruskan ke PPK': 'Pejabat Pembuat Komitmen (PPK)',
-        'Diproses di SAKTI': 'Operator Modul Keuangan SAKTI',
+        'Diproses di SAKTI': 'Staf Keuangan (Modul SAKTI)',
         'Dana Cair': 'KPPN / Rekening Penyalur Selesai',
     };
 
@@ -1534,7 +1534,7 @@ function FormalReportDocument({
                         />
                     </div>
 
-                    {/* University Letterhead Heading */}
+                    {/* Institute Letterhead Heading */}
                     <div className="flex-1 text-center pr-2 sm:pr-4">
                         <h3 className="text-xs sm:text-[13px] font-semibold tracking-wider uppercase text-black">
                             KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI

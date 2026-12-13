@@ -69,7 +69,7 @@ export type DocumentStatusType =
     | 'Diajukan'
     | 'Verifikasi Fakultas'
     | 'Perlu Revisi'
-    | 'Menunggu SK / Penetapan Universitas'
+    | 'Menunggu SK / Penetapan Institut'
     | 'Disetujui, Kegiatan Berjalan'
     | 'SPJ Diterima & Diverifikasi'
     | 'Diteruskan ke PPK'

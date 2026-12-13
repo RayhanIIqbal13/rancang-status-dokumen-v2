@@ -29,6 +29,7 @@ import {
     CheckCircle2,
     Clock,
     Download,
+    ExternalLink,
     Eye,
     FileSpreadsheet,
     FileText,
@@ -51,6 +52,8 @@ import {
     XCircle,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+
+const PORTAL_SAKTI_URL = 'https://sakti.kemenkeu.go.id/';
 
 interface ShowProps {
     document: DokumenPengajuan;
@@ -707,32 +710,45 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                         </div>
                         <div className="flex flex-wrap items-center gap-2 shrink-0 self-end md:self-center">
                             {canInputRealisasi ? (
-                                (!document.realisasi_anggaran || !(document.realisasi_anggaran as any).nomor_sp2d) ? (
-                                    <Button
-                                        size="sm"
-                                        onClick={() => {
-                                            setActiveTab('realisasi');
-                                            setOpenRealisasiDialog(true);
-                                        }}
-                                        className="h-8 gap-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-xs"
-                                    >
-                                        <Plus className="size-3.5" />
-                                        <span>Catat Realisasi SAKTI Sekarang</span>
-                                    </Button>
-                                ) : (
+                                <>
                                     <Button
                                         size="sm"
                                         variant="outline"
-                                        onClick={() => {
-                                            setActiveTab('realisasi');
-                                            setOpenRealisasiDialog(true);
-                                        }}
-                                        className="h-8 gap-1.5 text-xs font-semibold border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                        asChild
+                                        className="h-8 gap-1.5 text-xs font-semibold border-blue-500/40 bg-background text-blue-700 hover:bg-blue-50 hover:text-blue-800 dark:border-blue-700 dark:text-blue-300 dark:hover:bg-blue-950/50 shadow-xs"
                                     >
-                                        <Receipt className="size-3.5" />
-                                        <span>Ubah Data Realisasi / SP2D</span>
+                                        <a href={PORTAL_SAKTI_URL} target="_blank" rel="noopener noreferrer">
+                                            <ExternalLink className="size-3.5" />
+                                            <span>Buka Portal SAKTI Kemenkeu</span>
+                                        </a>
                                     </Button>
-                                )
+                                    {(!document.realisasi_anggaran || !(document.realisasi_anggaran as any).nomor_sp2d) ? (
+                                        <Button
+                                            size="sm"
+                                            onClick={() => {
+                                                setActiveTab('realisasi');
+                                                setOpenRealisasiDialog(true);
+                                            }}
+                                            className="h-8 gap-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-xs"
+                                        >
+                                            <Plus className="size-3.5" />
+                                            <span>Catat Realisasi SAKTI Sekarang</span>
+                                        </Button>
+                                    ) : (
+                                        <Button
+                                            size="sm"
+                                            variant="outline"
+                                            onClick={() => {
+                                                setActiveTab('realisasi');
+                                                setOpenRealisasiDialog(true);
+                                            }}
+                                            className="h-8 gap-1.5 text-xs font-semibold border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                        >
+                                            <Receipt className="size-3.5" />
+                                            <span>Ubah Data Realisasi / SP2D</span>
+                                        </Button>
+                                    )}
+                                </>
                             ) : (
                                 <Button
                                     size="sm"
@@ -1360,13 +1376,25 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                         </p>
                                     </div>
                                     {canInputRealisasi ? (
-                                        <Dialog open={openRealisasiDialog} onOpenChange={setOpenRealisasiDialog}>
-                                            <DialogTrigger asChild>
-                                                <Button size="sm" className="h-8 gap-1.5 text-xs font-semibold shadow-xs">
-                                                    <Landmark className="size-3.5" />
-                                                    <span>{document.realisasi_anggaran ? 'Ubah Data SAKTI' : 'Catat Realisasi SAKTI'}</span>
-                                                </Button>
-                                            </DialogTrigger>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <Button
+                                                size="sm"
+                                                variant="outline"
+                                                asChild
+                                                className="h-8 gap-1.5 text-xs font-semibold border-blue-500/40 text-blue-700 hover:bg-blue-50 hover:text-blue-800 dark:border-blue-700 dark:text-blue-300 dark:hover:bg-blue-950/50 shadow-xs"
+                                            >
+                                                <a href={PORTAL_SAKTI_URL} target="_blank" rel="noopener noreferrer">
+                                                    <ExternalLink className="size-3.5" />
+                                                    <span>Buka Portal SAKTI</span>
+                                                </a>
+                                            </Button>
+                                            <Dialog open={openRealisasiDialog} onOpenChange={setOpenRealisasiDialog}>
+                                                <DialogTrigger asChild>
+                                                    <Button size="sm" className="h-8 gap-1.5 text-xs font-semibold shadow-xs">
+                                                        <Landmark className="size-3.5" />
+                                                        <span>{document.realisasi_anggaran ? 'Ubah Data SAKTI' : 'Catat Realisasi SAKTI'}</span>
+                                                    </Button>
+                                                </DialogTrigger>
                                             <DialogContent className="sm:max-w-xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden shadow-2xl">
                                                 <div className="p-5 pb-4 border-b bg-card shrink-0">
                                                     <DialogHeader>
@@ -1386,6 +1414,31 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
 
                                                 <form onSubmit={handleRealisasiSubmit} className="flex flex-col flex-1 overflow-hidden">
                                                     <div className="p-5 space-y-4 overflow-y-auto max-h-[calc(90vh-140px)]">
+                                                        {/* Direct External Link to Official Portal SAKTI Kemenkeu */}
+                                                        <div className="rounded-xl border border-blue-500/25 bg-blue-500/5 p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                                            <div className="space-y-0.5">
+                                                                <span className="font-semibold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+                                                                    <Landmark className="size-3.5 shrink-0" />
+                                                                    <span>Akses Langsung Portal SAKTI Kemenkeu RI</span>
+                                                                </span>
+                                                                <p className="text-[11px] text-muted-foreground">
+                                                                    Buka portal resmi SAKTI di tab baru untuk memproses SPP/SPM/SP2D sebelum mencatat hasil realisasinya di sini.
+                                                                </p>
+                                                            </div>
+                                                            <Button
+                                                                type="button"
+                                                                size="sm"
+                                                                variant="outline"
+                                                                asChild
+                                                                className="h-7.5 shrink-0 gap-1.5 text-xs font-semibold border-blue-500/40 bg-background text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:text-blue-300 dark:hover:bg-blue-950/50"
+                                                            >
+                                                                <a href={PORTAL_SAKTI_URL} target="_blank" rel="noopener noreferrer">
+                                                                    <ExternalLink className="size-3" />
+                                                                    <span>sakti.kemenkeu.go.id</span>
+                                                                </a>
+                                                            </Button>
+                                                        </div>
+
                                                         {/* Auto-Calculation Quick Action Banner */}
                                                         <div className="rounded-xl border border-primary/20 bg-primary/5 p-3.5 text-xs space-y-2.5">
                                                             <div className="flex items-center justify-between text-xs">
@@ -1576,7 +1629,7 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                                                     </SelectContent>
                                                                 </Select>
                                                                 <p className="text-[10px] text-muted-foreground">
-                                                                    Progres pencairan oleh operator SAKTI.
+                                                                    Progres pencairan oleh Staf Keuangan.
                                                                 </p>
                                                             </div>
 
@@ -1617,6 +1670,7 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                                 </form>
                                             </DialogContent>
                                         </Dialog>
+                                        </div>
                                     ) : isPimpinan ? (
                                         <span className="border-border bg-muted/60 text-muted-foreground inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium">
                                             <Eye className="size-3.5 text-primary" />
@@ -1655,7 +1709,7 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                                 <p className="text-sm font-bold font-mono text-foreground truncate">
                                                     {(document.realisasi_anggaran as any).nomor_sp2d || 'SP2D/2026/OTOMATIS'}
                                                 </p>
-                                                <p className="text-[10px] text-muted-foreground">Nomor arsip bendahara</p>
+                                                <p className="text-[10px] text-muted-foreground">Nomor arsip Staf Keuangan</p>
                                             </div>
 
                                             <div className="bg-muted/20 rounded-xl border p-4 space-y-1">
@@ -1703,8 +1757,23 @@ export default function DokumenShow({ document, stages, standarBiayaList, canUpd
                                         <p className="text-xs text-muted-foreground max-w-md mx-auto">
                                             {isPimpinan
                                                 ? 'Menunggu Staf Keuangan merekam data pencairan SP2D / SAKTI untuk dokumen ini. Pimpinan dapat memantau perkembangan serapan anggaran setelah data dicatat.'
-                                                : 'Staf keuangan dapat mengklik tombol "Catat Realisasi SAKTI" di atas untuk menyinkronkan data kuitansi SPJ ke modul pencairan anggaran secara otomatis tanpa perlu rekap manual.'}
+                                                : 'Staf keuangan dapat mengakses Portal SAKTI Kemenkeu dan mengklik tombol "Catat Realisasi SAKTI" di atas untuk menyinkronkan data kuitansi SPJ ke modul pencairan anggaran secara otomatis tanpa perlu rekap manual.'}
                                         </p>
+                                        {canInputRealisasi && (
+                                            <div className="pt-2">
+                                                <Button
+                                                    size="sm"
+                                                    variant="outline"
+                                                    asChild
+                                                    className="h-8 gap-1.5 text-xs font-semibold border-blue-500/40 text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:text-blue-300 dark:hover:bg-blue-950/50"
+                                                >
+                                                    <a href={PORTAL_SAKTI_URL} target="_blank" rel="noopener noreferrer">
+                                                        <ExternalLink className="size-3.5" />
+                                                        <span>Buka Portal SAKTI Kemenkeu (sakti.kemenkeu.go.id)</span>
+                                                    </a>
+                                                </Button>
+                                            </div>
+                                        )}
                                     </div>
                                 )}
                             </div>

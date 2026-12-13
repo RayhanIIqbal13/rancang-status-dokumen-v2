@@ -56,14 +56,14 @@ export function StatusBadge({ status, size = 'md', showIcon = true, className = 
                 </Badge>
             );
 
-        case 'Menunggu SK / Penetapan Universitas':
+        case 'Menunggu SK / Penetapan Institut':
             return (
                 <Badge
                     variant="outline"
                     className={`border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 ${sizeClasses[size]} ${className}`}
                 >
                     {showIcon && <Clock className={iconSize[size]} />}
-                    <span>Menunggu SK Universitas</span>
+                    <span>Menunggu SK Institut</span>
                 </Badge>
             );
 

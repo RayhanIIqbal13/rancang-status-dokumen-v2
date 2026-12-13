@@ -7,7 +7,7 @@ enum DocumentStatus: string
     case Diajukan = 'Diajukan';
     case VerifikasiFakultas = 'Verifikasi Fakultas';
     case PerluRevisi = 'Perlu Revisi';
-    case MenungguSK = 'Menunggu SK / Penetapan Universitas';
+    case MenungguSK = 'Menunggu SK / Penetapan Institut';
     case Disetujui = 'Disetujui, Kegiatan Berjalan';
     case SpjDiverifikasi = 'SPJ Diterima & Diverifikasi';
     case DiteruskanPPK = 'Diteruskan ke PPK';
@@ -51,7 +51,7 @@ enum DocumentStatus: string
             self::Diajukan => 'Usulan dan proposal telah dikirim pengusul.',
             self::VerifikasiFakultas => 'Kelengkapan dan kepatuhan SBM sedang diperiksa.',
             self::PerluRevisi => 'Terdapat catatan perbaikan; pengusul menerima notifikasi.',
-            self::MenungguSK => 'Berkas diteruskan ke universitas; status diperbarui manual.',
+            self::MenungguSK => 'Berkas diteruskan ke institut; status diperbarui manual.',
             self::Disetujui => 'SK terbit atau alokasi disetujui; pengusul dapat melaksanakan kegiatan.',
             self::SpjDiverifikasi => 'Bukti digital dan berkas fisik SPJ diperiksa staf keuangan.',
             self::DiteruskanPPK => 'Berkas SPJ lengkap diteruskan ke Pejabat Pembuat Komitmen (PPK) untuk pengesahan pembayaran.',
@@ -74,8 +74,8 @@ enum DocumentStatus: string
             self::Disetujui => 'Pimpinan (WD II / Dekan)',
             self::SpjDiverifikasi => 'Pengusul / Staf Keuangan',
             self::DiteruskanPPK => 'Staf Keuangan',
-            self::DiprosesSakti => 'Operator SAKTI',
-            self::DanaCair => 'Bendahara Pengeluaran',
+            self::DiprosesSakti => 'Staf Keuangan',
+            self::DanaCair => 'Staf Keuangan',
             self::Ditolak => 'Pimpinan (WD II / Dekan)',
         };
     }
@@ -89,12 +89,12 @@ enum DocumentStatus: string
             self::Diajukan => 'Subbag Keuangan Fakultas',
             self::VerifikasiFakultas => 'Subbag Keuangan Fakultas',
             self::PerluRevisi => 'Pengusul',
-            self::MenungguSK => 'Biro Perencanaan & Keuangan Universitas',
+            self::MenungguSK => 'Biro Perencanaan & Keuangan Institut',
             self::Disetujui => 'Pelaksana Kegiatan / Pengusul',
             self::SpjDiverifikasi => 'Subbag Keuangan Fakultas',
             self::DiteruskanPPK => 'PPK (Pejabat Pembuat Komitmen)',
-            self::DiprosesSakti => 'Operator SAKTI / BPP',
-            self::DanaCair => 'Selesai (Bendahara Pengeluaran)',
+            self::DiprosesSakti => 'Staf Keuangan (Modul SAKTI)',
+            self::DanaCair => 'Selesai (Staf Keuangan)',
             self::Ditolak => 'Arsip Fakultas / Pengusul',
         };
     }

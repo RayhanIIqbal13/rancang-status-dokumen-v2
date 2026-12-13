@@ -46,9 +46,9 @@ Dirancang untuk mengeliminasi ketidakpastian *"black box"* administrasi manual d
 
 ---
 
-## 🔄 Siklus Alur 8 Tahap Dokumen
+## 🔄 Siklus Alur 9 Tahap Dokumen
 
-Sistem menerapkan mesin alur kerja (*workflow state machine*) 8 tahap berurutan sesuai tata kelola standar keuangan universitas:
+Sistem menerapkan mesin alur kerja (*workflow state machine*) 9 tahap berurutan sesuai tata kelola standar keuangan institut:
 
 ```mermaid
 flowchart TD
@@ -58,31 +58,34 @@ flowchart TD
     classDef sk fill:#6366f1,stroke:#4338ca,color:#fff;
     classDef approved fill:#10b981,stroke:#047857,color:#fff;
     classDef spj fill:#a855f7,stroke:#7e22ce,color:#fff;
+    classDef ppk fill:#06b6d4,stroke:#0e7490,color:#fff;
     classDef sakti fill:#f97316,stroke:#c2410c,color:#fff;
     classDef disbursed fill:#14b8a6,stroke:#0f766e,color:#fff;
 
-    T1("1. Diajukan<br/><i>(Mahasiswa upload Proposal & RAB)</i>"):::submitted --> T2("2. Verifikasi Fakultas<br/><i>(Tendik Periksa Dokumen & SBM)</i>"):::review
+    T1("1. Diajukan<br/><i>(Pengusul upload Proposal & RAB)</i>"):::submitted --> T2("2. Verifikasi Fakultas<br/><i>(Staf Keuangan Periksa Dokumen & SBM)</i>"):::review
     T2 -->|Ada Catatan Koreksi| T3("3. Perlu Revisi<br/><i>(Pengusul Memperbaiki & Re-upload)</i>"):::revision
     T3 -->|Ajukan Ulang Revisi| T2
-    T2 -->|Lengkap & Sesuai SBM| T4("4. Menunggu SK Universitas<br/><i>(Biro Keuangan / Dekanat)</i>"):::sk
-    T4 --> T5("5. Disetujui, Kegiatan Berjalan<br/><i>(Pimpinan / Dekan)</i>"):::approved
-    T5 --> T6("6. SPJ Diterima & Diverifikasi<br/><i>(Mahasiswa serahkan SPJ H+3)</i>"):::spj
-    T6 --> T7("7. Diproses di SAKTI<br/><i>(Operator SAKTI / PPK)</i>"):::sakti
-    T7 --> T8("8. Dana Cair / SP2D Selesai<br/><i>(Bendahara Pengeluaran)</i>"):::disbursed
+    T2 -->|Lengkap & Sesuai SBM| T4("4. Menunggu SK Institut<br/><i>(Biro Keuangan / Dekanat)</i>"):::sk
+    T4 --> T5("5. Disetujui, Kegiatan Berjalan<br/><i>(Pimpinan / WD II / Dekan)</i>"):::approved
+    T5 --> T6("6. SPJ Diterima & Diverifikasi<br/><i>(Pengusul serahkan SPJ H+3)</i>"):::spj
+    T6 --> T7("7. Diteruskan ke PPK<br/><i>(Staf Keuangan)</i>"):::ppk
+    T7 --> T8("8. Diproses di SAKTI<br/><i>(Staf Keuangan)</i>"):::sakti
+    T8 --> T9("9. Dana Cair / SP2D Selesai<br/><i>(Staf Keuangan)</i>"):::disbursed
 ```
 
 ### Rincian Metadata & Tanggung Jawab Tahap
 
 | No | Tahap Status | Aktor Penanggung Jawab | Default Posisi Berkas | Deskripsi Operasional |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | **Diajukan** | Mahasiswa / Pengusul | Subbag Keuangan Fakultas | Proposal kegiatan dan rincian usulan RAB (PNBP/BOPTN) diunggah dalam format PDF. |
-| **2** | **Verifikasi Fakultas** | Tendik (Staf Keuangan) | Subbag Keuangan Fakultas | Tendik membuka PDF proposal, memeriksa kelengkapan & validasi batas SBM (misal konsumsi). |
-| **3** | **Perlu Revisi** | Tendik & Pengusul | Pengusul | Berkas dikembalikan dengan catatan perbaikan resmi; mahasiswa mengunggah revisi proposal. |
-| **4** | **Menunggu SK** | Tendik / Subbag Keuangan | Biro Perencanaan & Keuangan | Berkas diteruskan untuk penerbitan SK Rektor / Keputusan Dekan FSTI. |
-| **5** | **Disetujui** | Pimpinan (Dekan / Wadek) | Pelaksana Kegiatan / Pengusul | SK terbit dan alokasi disetujui; mahasiswa dapat mengeksekusi kegiatan. |
-| **6** | **SPJ Diverifikasi** | Mahasiswa & Tendik | Subbag Keuangan Fakultas | Pasca kegiatan (maks. H+3), mahasiswa menyerahkan berkas SPJ/LPJ untuk divalidasi. |
-| **7** | **Diproses di SAKTI** | Tendik / Operator | PPK / BPP (Operator SAKTI) | Dokumen dicatat ke aplikasi SAKTI Kemenkeu untuk penerbitan SPP/SPM. |
-| **8** | **Dana Cair** | Bendahara Pengeluaran | Selesai (Bendahara) | SP2D terbit, dana ditransfer ke rekening pengusul, siklus tuntas. |
+| **1** | **Diajukan** | Pengusul (Mahasiswa / Dosen / Korprodi) | Subbag Keuangan Fakultas | Proposal kegiatan dan rincian usulan RAB (PNBP/BOPTN) diunggah dalam format PDF. |
+| **2** | **Verifikasi Fakultas** | Staf Keuangan | Subbag Keuangan Fakultas | Staf Keuangan membuka PDF proposal, memeriksa kelengkapan & validasi batas SBM (misal konsumsi). |
+| **3** | **Perlu Revisi** | Staf Keuangan & Pengusul | Pengusul | Berkas dikembalikan dengan catatan perbaikan resmi; pengusul mengunggah revisi proposal. |
+| **4** | **Menunggu SK / Penetapan Institut** | Staf Keuangan | Biro Perencanaan & Keuangan Institut | Berkas diteruskan untuk penerbitan SK Rektor / Keputusan Dekan FSTI. |
+| **5** | **Disetujui, Kegiatan Berjalan** | Pimpinan (WD II / Dekan) | Pelaksana Kegiatan / Pengusul | SK terbit dan alokasi disetujui; pengusul dapat mengeksekusi kegiatan. |
+| **6** | **SPJ Diterima & Diverifikasi** | Pengusul / Staf Keuangan | Subbag Keuangan Fakultas | Pasca kegiatan (maks. H+3), pengusul menyerahkan berkas SPJ/LPJ untuk divalidasi. |
+| **7** | **Diteruskan ke PPK** | Staf Keuangan | PPK (Pejabat Pembuat Komitmen) | Berkas SPJ lengkap diteruskan ke Pejabat Pembuat Komitmen (PPK) untuk pengesahan pembayaran. |
+| **8** | **Diproses di SAKTI** | Staf Keuangan | Staf Keuangan (Modul SAKTI) | Dokumen dicatat ke portal SAKTI Kemenkeu (didukung tautan langsung pada panel Staf Keuangan) untuk penerbitan SPP/SPM. |
+| **9** | **Dana Cair** | Staf Keuangan | Selesai (Staf Keuangan) | SP2D terbit, realisasi dicatat, dana ditransfer ke rekening pengusul, siklus tuntas. |
 
 ---
 
@@ -99,7 +102,7 @@ flowchart TD
 - 🔀 **Live Role Switcher Bar (Demo Mode):** Dropdown sakelar peran di header aplikasi untuk beralih instan antara Mahasiswa, Tendik (Verifikator), Admin, dan Pimpinan tanpa perlu logout/login ulang saat simulasi.
 - 👥 **Direktori & Manajemen Pengguna (User Management):** Pendaftaran akun baru, pemetaan peran, toggle show/hide password, dan konfirmasi kata sandi.
 - 🔍 **Command Palette & Global Search (`Ctrl + K`):** Pencarian instan proposal, anggaran, dan SBM langsung dari keyboard.
-- 🖨️ **Format Cetak Laporan Resmi (Print-Ready):** Format cetak dokumen resmi universitas.
+- 🖨️ **Format Cetak Laporan Resmi (Print-Ready):** Format cetak dokumen resmi institut.
 - 📊 **Executive Dashboard Analytics:** KPI analitik pengajuan dan grafik tren anggaran interaktif.
 
 ---

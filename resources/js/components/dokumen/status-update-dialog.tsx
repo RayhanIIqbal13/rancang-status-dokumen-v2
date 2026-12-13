@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DocumentStatusType, DokumenPengajuan, StatusStageInfo, User } from '@/types';
 import { router, useForm, usePage } from '@inertiajs/react';
-import { AlertCircle, AlertTriangle, ArrowRight, CheckCircle2, Eye, FileText, FileUp, Info, Paperclip, Plus, Receipt, RefreshCw, Send, ShieldCheck, Trash2, XCircle } from 'lucide-react';
+import { AlertCircle, AlertTriangle, ArrowRight, CheckCircle2, ExternalLink, Eye, FileText, FileUp, Info, Landmark, Paperclip, Plus, Receipt, RefreshCw, Send, ShieldCheck, Trash2, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 interface StatusUpdateDialogProps {
@@ -30,7 +30,7 @@ const getNextAllowedStages = (
 
         case 'Verifikasi Fakultas':
             if (userRole === 'staf_keuangan' || userRole === 'admin') {
-                return ['Menunggu SK / Penetapan Universitas', 'Perlu Revisi'];
+                return ['Menunggu SK / Penetapan Institut', 'Perlu Revisi'];
             }
             return [];
 
@@ -46,7 +46,7 @@ const getNextAllowedStages = (
             }
             return [];
 
-        case 'Menunggu SK / Penetapan Universitas':
+        case 'Menunggu SK / Penetapan Institut':
             if (userRole === 'pimpinan' || userRole === 'admin') {
                 return ['Disetujui, Kegiatan Berjalan', 'Ditolak'];
             }
@@ -402,14 +402,14 @@ export function StatusUpdateDialog({ document, stages, triggerButton }: StatusUp
                         )}
 
                         {/* Notice if waiting for Pimpinan approval */}
-                        {selectableStages.length === 0 && document.status_terkini === 'Menunggu SK / Penetapan Universitas' && (
+                        {selectableStages.length === 0 && document.status_terkini === 'Menunggu SK / Penetapan Institut' && (
                             <div className="p-3.5 rounded-lg border border-indigo-200 bg-indigo-50/70 dark:border-indigo-900/50 dark:bg-indigo-950/20 text-xs text-indigo-900 dark:text-indigo-200 space-y-1.5">
                                 <div className="flex items-center gap-2 font-semibold text-indigo-700 dark:text-indigo-400">
                                     <ShieldCheck className="size-4 shrink-0" />
                                     <span>Wewenang Persetujuan Pimpinan (Wakil Dekan II)</span>
                                 </div>
                                 <p className="text-[11px] leading-relaxed text-muted-foreground">
-                                    Dokumen saat ini berada pada tahap <strong>Menunggu SK / Penetapan Universitas</strong>. Penetapan status <strong>Disetujui, Kegiatan Berjalan</strong> merupakan kewenangan Pimpinan Fakultas (Wakil Dekan II / Dekan).
+                                    Dokumen saat ini berada pada tahap <strong>Menunggu SK / Penetapan Institut</strong>. Penetapan status <strong>Disetujui, Kegiatan Berjalan</strong> merupakan kewenangan Pimpinan Fakultas (Wakil Dekan II / Dekan).
                                 </p>
                                 <p className="text-[11px] leading-relaxed text-muted-foreground pt-1 border-t border-indigo-200/50 dark:border-indigo-800/40">
                                     Setelah disetujui Pimpinan, Staf Keuangan dapat melanjutkan tahap verifikasi SPJ, proses SAKTI, dan realisasi dana cair.
@@ -492,6 +492,30 @@ export function StatusUpdateDialog({ document, stages, triggerButton }: StatusUp
                                         </p>
                                     </div>
                                 )}
+
+                                {(currentUser.role === 'staf_keuangan' || currentUser.role === 'admin') &&
+                                    (data.tahap === 'Diproses di SAKTI' || document.status_terkini === 'Diproses di SAKTI') && (
+                                        <div className="rounded-lg border border-blue-200 bg-blue-50/80 dark:border-blue-900/50 dark:bg-blue-950/30 p-3.5 text-xs text-blue-950 dark:text-blue-200 space-y-2">
+                                            <div className="flex items-center gap-1.5 font-bold text-blue-800 dark:text-blue-300">
+                                                <Landmark className="size-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                                                <span>Tautan Langsung Portal SAKTI Kemenkeu RI</span>
+                                            </div>
+                                            <p className="text-[11px] leading-relaxed text-blue-900/90 dark:text-blue-300">
+                                                Gunakan tautan di bawah untuk membuka aplikasi SAKTI Kementerian Keuangan pada tab baru saat menginput data SPP/SPM/SP2D, lalu catat realisasinya pada SAK ITK.
+                                            </p>
+                                            <div className="pt-0.5">
+                                                <a
+                                                    href="https://sakti.kemenkeu.go.id/"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow-xs transition-colors"
+                                                >
+                                                    <ExternalLink className="size-3.5" />
+                                                    <span>Buka Portal SAKTI Kemenkeu (sakti.kemenkeu.go.id)</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    )}
 
                                 {!hasRealisasiSakti && data.tahap === 'Dana Cair' && (
                                     <div className="rounded-lg border border-amber-300 bg-amber-50/90 dark:border-amber-900/50 dark:bg-amber-950/30 p-3.5 text-xs text-amber-950 dark:text-amber-200 space-y-2">

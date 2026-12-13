@@ -528,7 +528,7 @@ test('[Sprint 4: Tabel 4.7] [TC-S4-04] Menyimulasikan transaksi pengajuan dokume
     $this->actingAs($this->financeStaff)
         ->post(route('dokumen-pengajuan.status.store', $doc), [
             'tahap' => DocumentStatus::MenungguSK->value,
-            'posisi_berkas' => 'Biro Perencanaan & Keuangan Universitas',
+            'posisi_berkas' => 'Biro Perencanaan & Keuangan Institut',
             'catatan' => 'Menunggu SK / penetapan pejabat berwenang.',
         ]);
     $doc->refresh();

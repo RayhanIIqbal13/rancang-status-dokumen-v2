@@ -596,9 +596,9 @@ export default function DokumenIndex({
                                 </div>
 
                                 <div
-                                    onClick={() => handleVStatusFilter('Menunggu SK / Penetapan Universitas')}
+                                    onClick={() => handleVStatusFilter('Menunggu SK / Penetapan Institut')}
                                     className={`cursor-pointer overflow-hidden rounded-xl p-3.5 transition-all ${
-                                        vStatusFilter === 'Menunggu SK / Penetapan Universitas' || vStatusFilter === 'menunggu_sk'
+                                        vStatusFilter === 'Menunggu SK / Penetapan Institut' || vStatusFilter === 'menunggu_sk'
                                             ? 'to-card bg-linear-to-t from-indigo-500/15 shadow-xs ring-2 ring-indigo-500'
                                             : 'from-indigo-500/5 to-card ring-foreground/10 bg-linear-to-t ring-1 hover:ring-indigo-500/40'
                                     }`}
@@ -870,9 +870,9 @@ export default function DokumenIndex({
                                         </button>
                                         <button
                                             type="button"
-                                            onClick={() => handleVStatusFilter('Menunggu SK / Penetapan Universitas')}
+                                            onClick={() => handleVStatusFilter('Menunggu SK / Penetapan Institut')}
                                             className={`rounded-4xl px-2.5 py-1 text-xs font-medium transition-colors ${
-                                                vStatusFilter === 'Menunggu SK / Penetapan Universitas' || vStatusFilter === 'menunggu_sk'
+                                                vStatusFilter === 'Menunggu SK / Penetapan Institut' || vStatusFilter === 'menunggu_sk'
                                                     ? 'bg-indigo-600 text-white shadow-xs font-semibold'
                                                     : 'bg-muted/70 text-muted-foreground hover:bg-muted'
                                             }`}
@@ -939,9 +939,9 @@ export default function DokumenIndex({
                                         </button>
                                         <button
                                             type="button"
-                                            onClick={() => handleVStatusFilter('Menunggu SK / Penetapan Universitas')}
+                                            onClick={() => handleVStatusFilter('Menunggu SK / Penetapan Institut')}
                                             className={`rounded-4xl px-2.5 py-1 text-xs font-medium transition-colors ${
-                                                vStatusFilter === 'Menunggu SK / Penetapan Universitas'
+                                                vStatusFilter === 'Menunggu SK / Penetapan Institut'
                                                     ? 'bg-primary text-primary-foreground shadow-xs'
                                                     : 'bg-muted/70 text-muted-foreground hover:bg-muted'
                                             }`}
@@ -1106,12 +1106,12 @@ export default function DokumenIndex({
                                                                                 ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                                                                                 : doc.status_terkini === 'Dana Cair'
                                                                                   ? 'bg-teal-600 hover:bg-teal-700 text-white'
-                                                                                  : doc.status_terkini === 'Menunggu SK / Penetapan Universitas' && isPimpinan
+                                                                                  : doc.status_terkini === 'Menunggu SK / Penetapan Institut' && isPimpinan
                                                                                     ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
                                                                                     : ''
                                                                         }`}
                                                                     >
-                                                                        {doc.status_terkini === 'Menunggu SK / Penetapan Universitas' && isPimpinan ? (
+                                                                        {doc.status_terkini === 'Menunggu SK / Penetapan Institut' && isPimpinan ? (
                                                                             <ShieldCheck className="size-3" />
                                                                         ) : (
                                                                             <FileCheck className="size-3" />
@@ -1121,7 +1121,7 @@ export default function DokumenIndex({
                                                                                 ? 'Disetujui'
                                                                                 : doc.status_terkini === 'Dana Cair'
                                                                                   ? 'Dana Cair'
-                                                                                  : doc.status_terkini === 'Menunggu SK / Penetapan Universitas' && isPimpinan
+                                                                                  : doc.status_terkini === 'Menunggu SK / Penetapan Institut' && isPimpinan
                                                                                     ? 'Putuskan Usulan'
                                                                                     : 'Verifikasi'}
                                                                         </span>

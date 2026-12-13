@@ -37,7 +37,7 @@ export function StatusTimeline({ document, stages, className = '', onUploadRevis
         'Diajukan',
         'Verifikasi Fakultas',
         'Perlu Revisi',
-        'Menunggu SK / Penetapan Universitas',
+        'Menunggu SK / Penetapan Institut',
         'Disetujui, Kegiatan Berjalan',
         'SPJ Diterima & Diverifikasi',
         'Diteruskan ke PPK',
@@ -113,7 +113,7 @@ export function StatusTimeline({ document, stages, className = '', onUploadRevis
                 return FileSearch;
             case 'Perlu Revisi':
                 return AlertTriangle;
-            case 'Menunggu SK / Penetapan Universitas':
+            case 'Menunggu SK / Penetapan Institut':
                 return Clock;
             case 'Disetujui, Kegiatan Berjalan':
                 return Sparkles;
