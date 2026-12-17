@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
+import { normalizePaginationUrl } from '@/lib/pagination';
 import { BreadcrumbItem, PaginatedData, SharedData, StandarBiaya } from '@/types';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import {
@@ -512,7 +513,7 @@ export default function StandarBiayaIndex({ items, categories, filters, stats }:
                                     >
                                         {link.url ? (
                                             <span
-                                                onClick={() => router.get(link.url!, {}, { preserveState: true })}
+                                                onClick={() => router.get(normalizePaginationUrl(link.url!), {}, { preserveState: true })}
                                                 className="cursor-pointer"
                                                 dangerouslySetInnerHTML={{ __html: link.label }}
                                             />

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -24,12 +25,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (! $this->app->runningInConsole()) {
-            $forceHttps = filter_var(env('FORCE_HTTPS', false), FILTER_VALIDATE_BOOLEAN);
-            if ($this->app->environment('production') || $forceHttps) {
-                URL::forceScheme('https');
-            }
+        $shouldForceHttps = $this->app->environment('production')
+            || (bool) config('app.force_https', false)
+            || str_starts_with((string) config('app.url', ''), 'https://');
 
+        if ($shouldForceHttps) {
+            URL::forceScheme('https');
+
+            Paginator::currentPathResolver(function (): string {
+                $currentUrl = $this->app['request']->url();
+
+                return preg_replace('/^http:\/\//i', 'https://', $currentUrl) ?? $currentUrl;
+            });
+        }
+
+        if (! $this->app->runningInConsole()) {
             $this->syncLegacyTerminologyOnServerless();
         }
     }

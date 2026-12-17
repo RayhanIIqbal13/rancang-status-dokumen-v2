@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
+import { normalizePaginationUrl } from '@/lib/pagination';
 import { BreadcrumbItem, DocumentStatusType, DokumenPengajuan, PaginatedData, SharedData, StatusStageInfo, StatusTracking } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
@@ -652,7 +653,7 @@ export default function StatusTrackingIndex({ activeDocument, accessibleDocument
                                         <button
                                             key={i}
                                             disabled={!link.url}
-                                            onClick={() => link.url && router.get(link.url, {}, { preserveState: true })}
+                                            onClick={() => link.url && router.get(normalizePaginationUrl(link.url), {}, { preserveState: true })}
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                             className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
                                                 link.active

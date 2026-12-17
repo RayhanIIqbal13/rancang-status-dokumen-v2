@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
+import { normalizePaginationUrl } from '@/lib/pagination';
 import { BreadcrumbItem, DokumenPengajuan, PaginatedData, StandarBiaya, StatusStageInfo, type User } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
@@ -549,7 +550,7 @@ export default function DokumenIndex({
                                             <button
                                                 key={i}
                                                 disabled={!link.url}
-                                                onClick={() => link.url && router.get(link.url, {}, { preserveState: true })}
+                                                onClick={() => link.url && router.get(normalizePaginationUrl(link.url), {}, { preserveState: true })}
                                                 dangerouslySetInnerHTML={{ __html: link.label }}
                                                 className={`h-7 min-w-7 rounded-lg px-2 text-xs font-medium transition-colors ${
                                                     link.active
@@ -1173,7 +1174,7 @@ export default function DokumenIndex({
                                                 className="h-7 min-w-7 px-2 text-xs"
                                             >
                                                 {link.url ? (
-                                                    <Link href={link.url} dangerouslySetInnerHTML={{ __html: link.label }} />
+                                                    <Link href={normalizePaginationUrl(link.url)} dangerouslySetInnerHTML={{ __html: link.label }} />
                                                 ) : (
                                                     <span dangerouslySetInnerHTML={{ __html: link.label }} />
                                                 )}

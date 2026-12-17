@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
+import { normalizePaginationUrl } from '@/lib/pagination';
 import { BreadcrumbItem, DokumenPengajuan, PaginatedData, StandarBiaya, StatusStageInfo } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
 import { AlertTriangle, ArrowUpRight, Building2, Calendar, Eye, FileCheck, FileSearch, Inbox, MapPin, Receipt, Search, Trash2, User, X } from 'lucide-react';
@@ -453,7 +454,7 @@ export default function VerifikasiIndex({ documents, filters, stats, stages }: V
                                         className="h-7 min-w-7 px-2 text-xs"
                                     >
                                         {link.url ? (
-                                            <Link href={link.url} dangerouslySetInnerHTML={{ __html: link.label }} />
+                                            <Link href={normalizePaginationUrl(link.url)} dangerouslySetInnerHTML={{ __html: link.label }} />
                                         ) : (
                                             <span dangerouslySetInnerHTML={{ __html: link.label }} />
                                         )}

@@ -1687,6 +1687,46 @@ test('document status enum uses standardized Institut and Staf Keuangan terminol
     }
 });
 
+test('document pagination emits https links when force_https is enabled and serves page 2 cleanly', function () {
+    for ($i = 1; $i <= 14; $i++) {
+        DokumenPengajuan::create([
+            'user_id' => $this->applicant->id,
+            'nomor_pengajuan' => sprintf('PROP/2026/%04d', 7000 + $i),
+            'nama_kegiatan' => "Kegiatan Pagination Uji {$i}",
+            'jenis_anggaran' => 'BOPTN',
+            'uraian' => 'Pengujian navigasi pagination lintas halaman.',
+            'tgl_pelaksanaan' => now()->addDays($i)->format('Y-m-d'),
+            'total_usulan' => 5000000,
+            'status_terkini' => DocumentStatus::Diajukan,
+        ]);
+    }
+
+    config()->set('app.force_https', true);
+    app()->getProvider(\App\Providers\AppServiceProvider::class)->boot();
+
+    $page1 = $this->actingAs($this->applicant)
+        ->get(route('dokumen-pengajuan.index'));
+
+    $page1->assertOk();
+    $props1 = $page1->viewData('page')['props'];
+    expect($props1['documents']['current_page'])->toBe(1);
+    expect($props1['documents']['data'])->toHaveCount(10);
+    expect($props1['documents']['next_page_url'])->toStartWith('https://');
+    foreach ($props1['documents']['links'] as $link) {
+        if ($link['url'] !== null) {
+            expect($link['url'])->toStartWith('https://');
+        }
+    }
+
+    $page2 = $this->actingAs($this->applicant)
+        ->get('/dokumen-pengajuan?page=2');
+
+    $page2->assertOk();
+    $props2 = $page2->viewData('page')['props'];
+    expect($props2['documents']['current_page'])->toBe(2);
+    expect($props2['documents']['data'])->toHaveCount(4);
+});
+
 
 
 
