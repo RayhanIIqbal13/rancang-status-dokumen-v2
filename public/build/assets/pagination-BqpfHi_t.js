@@ -1,0 +1,1 @@
+function e(n){try{const t=new URL(n,typeof window<"u"?window.location.origin:"https://localhost");return`${t.pathname}${t.search}${t.hash}`}catch{return n.replace(/^http:\/\//i,"https://")}}export{e as n};
