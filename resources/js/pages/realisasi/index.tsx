@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
+import { normalizePaginationUrl } from '@/lib/pagination';
 import { getRealisasiCatatan } from '@/lib/utils';
 import { BreadcrumbItem, DokumenPengajuan, PaginatedData, User } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
@@ -326,7 +327,7 @@ export default function RealisasiIndex({ documents, filters, stats }: RealisasiI
                                         className="h-7 min-w-7 px-2 text-xs"
                                     >
                                         {link.url ? (
-                                            <Link href={link.url} dangerouslySetInnerHTML={{ __html: link.label }} />
+                                            <Link href={normalizePaginationUrl(link.url)} dangerouslySetInnerHTML={{ __html: link.label }} />
                                         ) : (
                                             <span dangerouslySetInnerHTML={{ __html: link.label }} />
                                         )}

@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
+import { normalizePaginationUrl } from '@/lib/pagination';
 import { BreadcrumbItem, BuktiPengeluaran, PaginatedData } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
 import { AlertCircle, ArrowUpRight, FileText, Receipt, Scale, Search, ShieldCheck, X } from 'lucide-react';
@@ -313,7 +314,7 @@ export default function BuktiPengeluaranIndex({ buktiList, filters, stats }: Buk
                                         className="h-7 min-w-7 px-2 text-xs"
                                     >
                                         {link.url ? (
-                                            <Link href={link.url} dangerouslySetInnerHTML={{ __html: link.label }} />
+                                            <Link href={normalizePaginationUrl(link.url)} dangerouslySetInnerHTML={{ __html: link.label }} />
                                         ) : (
                                             <span dangerouslySetInnerHTML={{ __html: link.label }} />
                                         )}
